@@ -265,7 +265,7 @@
                                 ${it.note ? `<div class="item-note">${esc(it.note)}</div>` : ''}
                                 <div class="item-links">
                                     ${it.category !== 'transport' && it.category !== 'stay' ? `<a class="pill" href="${esc(mapUrl(it))}" target="_blank" rel="noopener">📍 Map</a>` : ''}
-                                    ${it.cost ? `<span class="pill cost">${esc(money(it.cost))}${it.costNote ? ' ' + esc(it.costNote) : ''}</span>` : (it.cost === 0 ? '<span class="pill cost">Free</span>' : '')}
+                                    ${it.cost ? `<span class="pill cost">${esc(money(it.cost))}${it.costNote ? ' ' + esc(it.costNote) : ''}</span>` : (it.cost === 0 ? `<span class="pill cost">Free${it.costNote ? ' ' + esc(it.costNote) : ''}</span>` : '')}
                                 </div>
                             </div>
                             <input type="checkbox" class="check" data-done="${key}" ${done ? 'checked' : ''} aria-label="Mark ${esc(it.name)} done" />

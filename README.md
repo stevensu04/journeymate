@@ -27,7 +27,7 @@ The prototype's planning rules (weather backups, rush-hour timing, budget, local
 repackaged so an AI agent can do the planning.
 
 ```
-"Plan a 3-day Brisbane trip for two, about $150 a day each"
+"Plan a 3-day Brisbane trip for two, about $170 a day each"
         │
         ▼
 Claude follows skill/journeymate/SKILL.md

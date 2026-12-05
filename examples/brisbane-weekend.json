@@ -4,52 +4,61 @@
  "city": "Brisbane",
  "emoji": "🌉",
  "currency": "AUD",
- "budgetPerDay": 150,
+ "budgetPerDay": 170,
  "travellers": 2,
- "summary": "Three easy days based in South Brisbane: galleries and the river on Friday, koalas and a night market on Saturday, the city lookout and a riverside lunch before heading home on Sunday. December is hot and stormy, so outdoor stops sit in the mornings and every day has an indoor backup.",
+ "summary": "Three easy days based in South Brisbane: galleries on Friday, koalas and a night market on Saturday, the city lookout and a riverside lunch before flying home on Sunday. December is storm season, so outdoor stops sit before early afternoon and every day has an indoor rain plan. Assumes you land around 12:00 on Friday and fly out at 17:00 on Sunday.",
  "days": [
   {
    "date": "2026-12-18",
-   "title": "South Bank and the galleries",
-   "backup": "If an afternoon storm rolls in, skip the lagoon and spend the time at the Queensland Museum next door to QAGOMA (free general entry).",
+   "title": "Arrive and the South Bank galleries",
+   "backup": "No outdoor stops today, the plan works in the rain.",
    "items": [
-    { "time": "14:00", "name": "Check in, South Brisbane", "category": "stay", "area": "South Brisbane", "note": "Staying here keeps South Bank, the galleries and Fish Lane all within walking distance.", "cost": 160, "costNote": "2 nights, est." },
-    { "time": "15:00", "name": "QAGOMA", "category": "sight", "emoji": "🖼️", "area": "South Brisbane", "duration": "1.5 h", "note": "Queensland Art Gallery and Gallery of Modern Art. General entry is free; some exhibitions are ticketed.", "cost": 0, "mapQuery": "QAGOMA, Stanley Place, South Brisbane" },
-    { "time": "17:00", "name": "Streets Beach swim", "category": "nature", "emoji": "🏖️", "area": "South Bank Parklands", "duration": "1 h", "note": "Free man-made lagoon in the parklands. Bring your swimmers.", "cost": 0, "mapQuery": "Streets Beach, South Bank Parklands" },
-    { "time": "18:30", "name": "Dinner on Fish Lane", "category": "food", "emoji": "🍜", "area": "South Brisbane", "note": "Laneway of street art, small bars and restaurants, a 5-minute walk from South Bank.", "cost": 35, "costNote": "est.", "mapQuery": "Fish Lane, South Brisbane" }
+    { "time": "12:00", "name": "Arrive at Brisbane Airport", "category": "transport", "duration": "15 min", "note": "Your flight in. Not in budget." },
+    { "time": "12:15", "name": "Train to South Brisbane", "category": "transport", "emoji": "🚆", "duration": "45 min", "note": "Airtrain from the airport. Check the Translink journey planner for the quickest connection to South Brisbane.", "cost": 20, "costNote": "est." },
+    { "time": "13:00", "name": "Check in, South Brisbane", "category": "stay", "area": "South Brisbane", "duration": "15 min", "note": "If the room isn't ready, leave your bags at reception. South Bank, the galleries and Fish Lane are all a short walk away.", "cost": 180, "costNote": "2 nights, est." },
+    { "time": "13:15", "name": "Lunch on Fish Lane", "category": "food", "emoji": "🍜", "area": "South Brisbane", "duration": "1 h", "note": "Laneway of street art, small bars and restaurants.", "cost": 25, "costNote": "est.", "mapQuery": "Fish Lane, South Brisbane" },
+    { "time": "14:30", "name": "QAGOMA", "category": "sight", "emoji": "🖼️", "area": "South Brisbane", "duration": "2 h", "note": "Queensland Art Gallery and Gallery of Modern Art, indoors through the hottest part of the day. Some exhibitions are ticketed.", "cost": 0, "costNote": "est.", "mapQuery": "QAGOMA, Stanley Place, South Brisbane" },
+    { "time": "17:00", "name": "Dinner at South Bank", "category": "food", "emoji": "🍝", "area": "South Bank", "duration": "1.5 h", "note": "Little Stanley Street has plenty of choice, a few minutes' walk from the gallery and the hotel.", "cost": 35, "costNote": "est.", "mapQuery": "Little Stanley Street, South Brisbane" }
    ]
   },
   {
    "date": "2026-12-19",
    "title": "Koalas and a night market",
-   "backup": "If it's pouring, swap Kangaroo Point for the Museum of Brisbane in City Hall (free) and catch Eat Street later when it clears.",
+   "backup": "If evening storms are forecast, swap Eat Street (the most exposed stop) for dinner at the Brisbane Powerhouse in New Farm: indoors, and on the same CityCat line. Expect similar or slightly higher prices.",
    "items": [
-    { "time": "08:30", "name": "Bus to Fig Tree Pocket", "category": "transport", "duration": "35 min", "note": "Check the Translink journey planner the night before. Go early: Lone Pine is quieter before 10am." },
-    { "time": "09:00", "name": "Lone Pine Koala Sanctuary", "category": "nature", "emoji": "🐨", "area": "Fig Tree Pocket", "duration": "3 h", "note": "Koalas, kangaroos you can feed, and platypus. Book online to save queuing.", "cost": 60, "costNote": "est.", "mapQuery": "Lone Pine Koala Sanctuary, Fig Tree Pocket" },
-    { "time": "13:00", "name": "Lunch in West End", "category": "cafe", "emoji": "☕", "area": "West End", "note": "Boundary Street's independent cafés, on the way back into town.", "cost": 25, "costNote": "est.", "mapQuery": "Boundary Street, West End, Brisbane" },
-    { "time": "15:30", "name": "Kangaroo Point Cliffs", "category": "nature", "emoji": "🧗", "area": "Kangaroo Point", "duration": "1 h", "note": "River and skyline views. The best light is late afternoon.", "cost": 0, "mapQuery": "Kangaroo Point Cliffs Park" },
-    { "time": "17:30", "name": "CityCat to Northshore", "category": "transport", "emoji": "⛴️", "duration": "40 min", "note": "The ferry doubles as a river cruise. Sit outside at the back." },
-    { "time": "18:15", "name": "Eat Street Northshore", "category": "food", "emoji": "🌮", "area": "Hamilton", "duration": "2 h", "note": "Shipping-container night market with street food and live music. There's a small entry fee; check this weekend's opening times before you go.", "cost": 30, "costNote": "est. incl. entry", "mapQuery": "Eat Street Northshore, Hamilton" }
+    { "time": "08:15", "name": "Bus to Fig Tree Pocket", "category": "transport", "emoji": "🚌", "duration": "40 min", "note": "Check the Translink journey planner the night before. Lone Pine is quieter early.", "cost": 0.5, "costNote": "est." },
+    { "time": "09:00", "name": "Lone Pine Koala Sanctuary", "category": "nature", "emoji": "🐨", "area": "Fig Tree Pocket", "duration": "3 h", "note": "Koalas, kangaroos and platypus. Book online and check opening times before you go.", "cost": 60, "costNote": "est.", "mapQuery": "Lone Pine Koala Sanctuary, Fig Tree Pocket" },
+    { "time": "12:00", "name": "Bus to West End", "category": "transport", "emoji": "🚌", "duration": "40 min", "cost": 0.5, "costNote": "est." },
+    { "time": "12:45", "name": "Lunch in West End", "category": "cafe", "emoji": "☕", "area": "West End", "duration": "1 h", "note": "Boundary Street's independent cafés.", "cost": 25, "costNote": "est.", "mapQuery": "Boundary Street, West End, Brisbane" },
+    { "time": "14:15", "name": "Museum of Brisbane", "category": "sight", "emoji": "🏛️", "area": "Brisbane City", "duration": "1.5 h", "note": "Inside City Hall, out of the afternoon heat. About 20 minutes from West End by bus or on foot over the river.", "cost": 0, "costNote": "est.", "mapQuery": "Museum of Brisbane, City Hall, Brisbane" },
+    { "time": "16:00", "name": "CityCat to Northshore", "category": "transport", "emoji": "⛴️", "duration": "50 min", "note": "Walk to the nearest CityCat terminal, then ride downriver to Northshore Hamilton. Sit outside at the back for the views.", "cost": 0.5, "costNote": "est." },
+    { "time": "17:00", "name": "Eat Street Northshore", "category": "food", "emoji": "🌮", "area": "Hamilton", "duration": "2.5 h", "note": "Shipping-container night market with street food and live music. Usually runs on weekend evenings with a small entry fee; check this week's times before you go.", "cost": 30, "costNote": "est. incl. entry", "mapQuery": "Eat Street Northshore, Hamilton" },
+    { "time": "19:45", "name": "Back to South Brisbane", "category": "transport", "emoji": "⛴️", "duration": "50 min", "note": "CityCat back upriver, or a rideshare if you've missed the last good connection.", "cost": 0.5, "costNote": "est." }
    ]
   },
   {
    "date": "2026-12-20",
-   "title": "Lookout and a riverside lunch",
-   "backup": "If the lookout is clouded in, spend the morning at the City Botanic Gardens and the covered walkway along the river instead.",
+   "title": "Lagoon, lookout and a riverside lunch",
+   "backup": "If it's stormy or the lookout is in cloud, swap Mt Coot-tha (the most exposed stop) for the Queensland Museum in South Brisbane, close to your bags. Free general entry (est.).",
    "items": [
-    { "time": "08:00", "name": "Check out, store bags", "category": "stay", "area": "South Brisbane", "note": "Most hotels will hold luggage until the afternoon." },
-    { "time": "08:30", "name": "Mt Coot-tha Lookout", "category": "nature", "emoji": "🌄", "area": "Mount Coot-tha", "duration": "1.5 h", "note": "The best panorama of the city. Go early before the heat; the botanic gardens at the bottom of the hill are free too.", "cost": 0, "mapQuery": "Mt Coot-tha Summit Lookout" },
-    { "time": "11:30", "name": "Howard Smith Wharves", "category": "food", "emoji": "🍻", "area": "Brisbane City", "duration": "1.5 h", "note": "Long riverside lunch right under the Story Bridge. Book ahead on a Sunday.", "cost": 45, "costNote": "est.", "mapQuery": "Howard Smith Wharves, Brisbane" },
-    { "time": "14:00", "name": "Collect bags, head home", "category": "transport", "note": "Airtrain to the airport runs from Central and Roma Street." }
+    { "time": "07:00", "name": "Morning swim at Streets Beach", "category": "nature", "emoji": "🏖️", "area": "South Bank Parklands", "duration": "1 h", "note": "Man-made lagoon in the parklands, quiet first thing. Bring your swimmers.", "cost": 0, "mapQuery": "Streets Beach, South Bank Parklands" },
+    { "time": "08:15", "name": "Check out, leave bags", "category": "stay", "area": "South Brisbane", "duration": "15 min", "note": "Ask reception to hold your luggage until early afternoon." },
+    { "time": "08:30", "name": "Bus to Mt Coot-tha", "category": "transport", "emoji": "🚌", "duration": "40 min", "cost": 0.5, "costNote": "est." },
+    { "time": "09:15", "name": "Mt Coot-tha Lookout", "category": "nature", "emoji": "🌄", "area": "Mount Coot-tha", "duration": "1.5 h", "note": "The best panorama of the city, before the heat. The botanic gardens at the foot of the hill are worth a look if you have time.", "cost": 0, "mapQuery": "Mt Coot-tha Summit Lookout" },
+    { "time": "10:45", "name": "Bus back to the city", "category": "transport", "emoji": "🚌", "duration": "40 min", "cost": 0.5, "costNote": "est." },
+    { "time": "11:30", "name": "Lunch at Howard Smith Wharves", "category": "food", "emoji": "🍻", "area": "Brisbane City", "duration": "1.5 h", "note": "Long riverside lunch under the Story Bridge. Book ahead on a Sunday.", "cost": 45, "costNote": "est.", "mapQuery": "Howard Smith Wharves, Brisbane" },
+    { "time": "13:00", "name": "Back to South Brisbane for bags", "category": "transport", "emoji": "⛴️", "duration": "40 min", "note": "Ferry or bus across the river, then collect your luggage.", "cost": 0.5, "costNote": "est." },
+    { "time": "14:10", "name": "Train to the airport", "category": "transport", "emoji": "🚆", "duration": "50 min", "note": "Leaves 2 h 50 min before a 17:00 domestic flight: 2 h at the airport plus the trip. Leave earlier if your flight is international.", "cost": 20, "costNote": "est." },
+    { "time": "17:00", "name": "Flight home", "category": "transport", "note": "Your flight out. Not in budget." }
    ]
   }
  ],
  "tips": [
-  { "chip": "Transport", "text": "Use a go card or tap on with a contactless bank card on buses, trains and CityCats instead of paying for rideshare between stops." },
-  { "chip": "Weather", "text": "December afternoons often bring storms. Do outdoor things before lunch and keep the indoor backup for each day in mind." },
-  { "chip": "Timing", "text": "Lone Pine and the Mt Coot-tha lookout are both quieter before 10am, and cooler too." },
-  { "chip": "Budget", "text": "QAGOMA, the Queensland Museum, Streets Beach and the lookout are all free, which leaves room in the budget for the night market and Sunday lunch." },
-  { "chip": "Local", "text": "Ride the CityCat end to end at least once. It's the cheapest river cruise in town." }
+  { "chip": "Transport", "text": "Tap on with a go card or a contactless bank card on buses, trains and CityCats. Translink fares have been very cheap in recent years, so check the current fare; it usually beats rideshare between stops." },
+  { "chip": "Weather", "text": "December afternoons often bring storms. Outdoor stops are in the mornings, and each day has an indoor swap if the weather turns." },
+  { "chip": "Timing", "text": "Lone Pine and the Mt Coot-tha lookout are both quieter and cooler first thing." },
+  { "chip": "Budget", "text": "Planned costs come to about 87% of your budget. The rest covers breakfasts, snacks and short trips that aren't itemised." },
+  { "chip": "Local", "text": "Ride the CityCat at least once. It doubles as the cheapest river cruise in town." }
  ],
  "packing": [
   "Swimmers and a quick-dry towel",
