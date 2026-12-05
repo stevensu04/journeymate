@@ -27,12 +27,11 @@ function placesTab(cat) {
     return `
         <div class="filter-chips" role="group" aria-label="Filter by category">
             <button class="fchip ${cat === 'all' ? 'on' : ''}" data-cat="all">All</button>
-            ${Object.entries(PLACE_CATEGORIES).map(([k, c]) => `<button class="fchip ${cat === k ? 'on' : ''}" data-cat="${k}">${c.emoji} ${c.label}</button>`).join('')}
+            ${Object.entries(PLACE_CATEGORIES).map(([k, c]) => `<button class="fchip ${cat === k ? 'on' : ''}" data-cat="${k}">${c.label}</button>`).join('')}
         </div>
         <div class="place-list">
             ${mine.map(p => placeCard(p)).join('') || `
                 <div class="empty">
-                    <div class="empty-icon" aria-hidden="true">♡</div>
                     <p>${saved.length ? 'Nothing saved in this category.' : 'Tap ♡ on any place to save it here.'}</p>
                 </div>`}
         </div>
@@ -46,9 +45,8 @@ function tipsTab() {
     const tips = store.getState().savedTips;
     if (!tips.length) return `
         <div class="empty">
-            <div class="empty-icon" aria-hidden="true">🔖</div>
-            <p>Save AI suggestions for later with the 🔖 button in the assistant.</p>
-            <button class="btn sm" data-open-ai>Open AI assistant</button>
+            <p>Save suggestions for later with the Save button under Ask.</p>
+            <button class="btn sm" data-open-ai>Ask for a suggestion</button>
         </div>`;
     return `<div class="tip-list">${tips.map(t => `
         <article class="tip-card" data-tip="${esc(t.id)}">
@@ -60,7 +58,7 @@ function tipsTab() {
                 <span class="muted small">Saved ${prettyDate(dayOf(t.at))}</span>
                 <span class="tip-actions">
                     <button class="chip-btn" data-tip-remove>Remove</button>
-                    <button class="chip-btn primary" data-tip-apply>Apply 🪙1</button>
+                    <button class="chip-btn primary" data-tip-apply>Apply · 1 token</button>
                 </span>
             </div>
         </article>`).join('')}</div>`;
@@ -70,18 +68,16 @@ function templatesTab() {
     const list = store.getState().templates;
     if (!list.length) return `
         <div class="empty">
-            <div class="empty-icon" aria-hidden="true">🗂️</div>
             <p>Open any trip and tap <b>Save as template</b> to reuse it later.</p>
         </div>`;
     return `<div class="tpl-list">${list.map(t => {
         const stops = t.stops.map(placeById).filter(Boolean);
         return `
         <article class="tpl-card" data-tpl="${esc(t.id)}">
-            <div class="trip-thumb sm" aria-hidden="true">${esc(t.emoji)}</div>
             <div class="tpl-main">
                 <div class="tpl-name">${esc(t.name)}</div>
                 <div class="muted small">${esc(t.city)} · ${t.nights} night(s) · $${t.budget}/day</div>
-                ${stops.length ? `<div class="tpl-stops">${stops.map(p => `<span>${esc(p.emoji)} ${esc(p.name)}</span>`).join('')}</div>` : ''}
+                ${stops.length ? `<div class="tpl-stops">${stops.map(p => `<span>${esc(p.name)}</span>`).join('')}</div>` : ''}
                 <div class="tip-actions">
                     <button class="chip-btn" data-tpl-remove>Delete</button>
                     <button class="chip-btn primary" data-tpl-use>Use template</button>
@@ -97,13 +93,12 @@ function openApplyTipSheet(tip) {
     openSheet({
         title: 'Apply to a trip',
         body: `
-            <p class="sheet-text">Adds “${esc(tip.apply)}” to the trip notes. Costs 🪙1 · you have 🪙${bal}.</p>
+            <p class="sheet-text">Adds “${esc(tip.apply)}” to the trip notes. Costs 1 token · you have ${bal}.</p>
             ${bal < 1 ? '<p class="form-error">Not enough tokens. Claim your daily token in the Wallet.</p><a class="btn" href="#/wallet">Go to Wallet</a>' : ''}
             ${bal >= 1 && trips.length ? `<div class="pick-list">${trips.map(t => `
                 <button class="pick-row" data-trip="${esc(t.id)}">
-                    <span class="pick-emoji">${esc(t.emoji)}</span>
                     <span class="pick-text"><b>${esc(t.city)}</b><small>${prettyDate(t.start)} → ${prettyDate(t.end)}</small></span>
-                    <span class="pick-state">＋</span>
+                    <span class="pick-state">Add</span>
                 </button>`).join('')}</div>` : ''}
             ${bal >= 1 && !trips.length ? '<p class="sheet-text">No upcoming trips yet.</p>' : ''}
         `,
@@ -135,7 +130,7 @@ export function saved(params) {
         html: `
             <section class="center">
                 <div class="topbar">
-                    <a class="topbar-btn back-btn" href="#/profile" aria-label="Back to profile">←</a>
+                    <a class="back-btn" href="#/profile">← Profile</a>
                     <div class="topbar-title">Saved</div>
                     <span class="topbar-spacer"></span>
                 </div>

@@ -9,17 +9,23 @@ export function dates(params) {
         html: `
             <section class="center">
                 <div class="calendar" id="dateRangeView">
+                    <div class="topbar">
+                        <button class="nav-btn" id="calBack">← Trips</button>
+                        <span class="topbar-title">Step 1 of 2</span>
+                    </div>
+                    <p class="kicker">New trip</p>
                     <div class="cal-header">
-                        <button class="nav-btn" id="calBack" aria-label="Back">←</button>
-                        <div class="cal-title">Select travel dates</div>
+                        <h1 class="cal-title">When are you <em style="color:var(--accent)">going?</em></h1>
+                    </div>
+                    ${tpl ? `<p class="cal-tpl">Using template <b>${esc(tpl.name)}</b> · ${tpl.nights} night(s)</p>` : ''}
+
+                    <div class="cal-header">
+                        <div class="cal-month" id="calMonth"></div>
                         <div class="cal-nav">
                             <button id="calPrev" aria-label="Previous month">‹</button>
                             <button id="calNext" aria-label="Next month">›</button>
                         </div>
                     </div>
-                    ${tpl ? `<p class="cal-tpl">${esc(tpl.emoji)} Using template <b>${esc(tpl.name)}</b> · ${tpl.nights} night(s)</p>` : ''}
-
-                    <div class="cal-month" id="calMonth"></div>
                     <div class="cal-weekdays">${WEEKDAYS.map(w => `<span>${w}</span>`).join('')}</div>
                     <div class="cal-grid" id="calGrid"></div>
                     <div class="cal-summary" id="calSummary">Tap a start date</div>

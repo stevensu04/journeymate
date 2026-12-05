@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JourneyMate app · editorial mockup</title>
+<style>
+  /* Same tokens and system font stacks as skill/journeymate/template.html,
+     so this is what the app would really look like (no web fonts). */
+  :root {
+    --paper: oklch(97% 0.012 80);
+    --paper-warm: oklch(94% 0.018 75);
+    --ink: oklch(22% 0.025 250);
+    --ink-soft: oklch(38% 0.02 245);
+    --ink-faint: oklch(56% 0.018 240);
+    --rule: oklch(86% 0.015 75);
+    --accent: oklch(52% 0.14 42);
+    --on-ink: oklch(97% 0.012 80);
+    --hero-bg: oklch(24% 0.03 250);
+    --hero-accent: oklch(84% 0.08 60);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: oklch(88% 0.01 80); font-family: var(--sans); color: var(--ink); padding: 40px 24px 60px; }
+  .board-title { font-family: var(--serif); font-size: 30px; font-weight: 400; text-align: center; }
+  .board-title em { color: var(--accent); }
+  .board-sub { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); text-align: center; margin: 8px 0 36px; }
+  .board { display: grid; grid-template-columns: repeat(4, 375px); gap: 40px 32px; justify-content: center; }
+  @media (max-width: 1700px) { .board { grid-template-columns: repeat(2, 375px); } }
+  .frame { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .caption { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); text-align: center; line-height: 1.6; max-width: 340px; }
+  .caption small { display: block; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 12px; color: oklch(48% 0.02 245); }
+
+  .phone { width: 375px; height: 780px; background: var(--paper); border-radius: 36px; border: 10px solid oklch(20% 0.01 250); overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .screen { flex: 1; overflow: hidden; padding: 18px 22px 0; position: relative; }
+
+  /* type */
+  .kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .h1 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.06; letter-spacing: -.005em; }
+  .h1 em, .h2 em { font-style: italic; color: var(--accent); }
+  .h2 { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.15; }
+  .meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+  .body { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; }
+  .wordmark { font-family: var(--serif); font-size: 18px; }
+  .wordmark em { color: var(--accent); }
+  .textlink { font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+  .back { font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: none; }
+
+  .section { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 6px; }
+  .section .meta { text-transform: none; letter-spacing: .02em; font-size: 11px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+  .row:first-of-type { border-top: 1px solid var(--rule); }
+  .row .name { font-family: var(--serif); font-size: 18px; }
+  .row .sub { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+  .row .end { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  .row .end.accent { color: var(--accent); }
+  .row .x { font-size: 18px; color: var(--ink-faint); }
+
+  .field { padding: 14px 0 10px; border-bottom: 1px solid var(--rule); }
+  .field label { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 6px; }
+  .field .v { font-family: var(--serif); font-size: 21px; }
+  .field .v.ph { color: var(--ink-faint); font-style: italic; }
+  .field.focus { border-bottom: 2px solid var(--ink); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chips span { font-size: 13px; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-soft); }
+  .chips .on { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+
+  .btn { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 18px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 600; border: 1px solid var(--ink); border-radius: 2px; }
+  .btn.split { justify-content: space-between; }
+  .btn.line { background: transparent; color: var(--ink); }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btns .btn { min-height: 44px; font-size: 14px; }
+
+  .filters { display: flex; gap: 22px; border-bottom: 1px solid var(--rule); margin-top: 18px; }
+  .filters span { font-size: 14px; color: var(--ink-faint); padding: 10px 0; }
+  .filters .on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+
+  .note-strip { margin-top: 16px; padding: 12px 14px; background: var(--paper-warm); border-left: 2px solid var(--accent); font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; }
+  .note-strip b { color: var(--ink); font-weight: 600; }
+
+  /* Header panel, same as the skill page */
+  .hero { background: var(--hero-bg); color: var(--on-ink); padding: 16px 22px 20px; }
+  .hero .kicker { color: var(--hero-accent); }
+  .hero .h1 em { color: var(--hero-accent); }
+  .hero .meta { color: oklch(84% 0.015 80); }
+  .hero .bar { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 26px; }
+
+  /* Facts row: numbers in serif, labels in mono */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .facts div { padding: 12px 0 12px 12px; border-left: 1px solid var(--rule); }
+  .facts div:first-child { border-left: 0; padding-left: 0; }
+  .facts b { display: block; font-family: var(--serif); font-weight: 400; font-size: 23px; }
+  .facts span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+  .facts .accent b { color: var(--accent); }
+  .meter { height: 2px; background: var(--rule); margin-top: -1px; }
+  .meter i { display: block; height: 100%; background: var(--accent); }
+
+  /* Map placeholder: muted, drawn like a paper map */
+  .map { height: 250px; margin: 14px -22px 0; position: relative; overflow: hidden;
+    background:
+      linear-gradient(115deg, transparent 47%, oklch(80% 0.03 230) 47% 53%, transparent 53%) 0 0 / 100% 100%,
+      repeating-linear-gradient(0deg, transparent 0 38px, oklch(89% 0.012 80) 38px 40px),
+      repeating-linear-gradient(90deg, transparent 0 52px, oklch(89% 0.012 80) 52px 54px),
+      oklch(93% 0.015 80); }
+  .map .river { position: absolute; left: -10%; top: 30%; width: 120%; height: 120px; border: 18px solid oklch(80% 0.035 225); border-color: oklch(80% 0.035 225) transparent transparent transparent; border-radius: 50%; }
+  .map .pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 2px solid var(--paper); }
+  .map .pin.on { background: var(--accent); width: 16px; height: 16px; }
+  .map .label { position: absolute; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); background: oklch(97% 0.012 80 / .85); padding: 1px 4px; }
+  .map .ph { position: absolute; right: 14px; top: 12px; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); border: 1px dashed var(--ink-faint); padding: 2px 6px; }
+  .map .locate { position: absolute; left: 22px; bottom: 14px; background: var(--paper); border: 1px solid var(--ink); font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 2px; }
+
+  .search { display: flex; border-bottom: 2px solid var(--ink); padding: 8px 0; justify-content: space-between; align-items: baseline; }
+  .search .v { font-family: var(--serif); font-size: 21px; }
+
+  /* Profile */
+  .avatar { width: 54px; height: 54px; border-radius: 50%; border: 1px solid oklch(84% 0.015 80 / .6); display: grid; place-items: center; font-family: var(--serif); font-size: 24px; }
+  .who { display: flex; gap: 14px; align-items: center; }
+  .badges { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .badge { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+  .badge .meta { font-size: 9.5px; }
+  .badge.off { color: var(--ink-faint); }
+  .badge.on .meta { color: var(--accent); }
+
+  /* AI sheet */
+  .scrim { position: absolute; inset: 0; z-index: 3; background: oklch(22% 0.025 250 / .35); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding-bottom: 28px !important; background: var(--paper); border-top: 1px solid var(--rule); padding: 10px 22px 20px; }
+  .sheet .grab { width: 36px; height: 3px; background: var(--rule); margin: 0 auto 14px; }
+  .sheet .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .quote { margin-top: 12px; padding: 4px 0 4px 14px; border-left: 2px solid var(--accent); font-family: var(--serif); font-size: 19px; line-height: 1.35; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 8px; margin-top: 16px; }
+  .three .btn { min-height: 44px; font-size: 13.5px; padding: 0 8px; white-space: nowrap; }
+
+  /* Ask button: replaces the robot FAB */
+  .ask { position: absolute; right: 18px; bottom: 76px; background: var(--ink); color: var(--on-ink); font-size: 13px; font-weight: 600; padding: 11px 16px; border-radius: 2px; display: flex; gap: 8px; align-items: center; z-index: 2; }
+  .ask small { font-family: var(--mono); font-size: 10px; color: var(--hero-accent); font-weight: 500; }
+
+  .tabbar { display: flex; border-top: 1px solid var(--rule); background: var(--paper); padding: 0 8px 18px; position: relative; z-index: 1; }
+  .tabbar span { flex: 1; text-align: center; font-size: 12.5px; color: var(--ink-faint); padding: 14px 0 0; position: relative; }
+  .tabbar .on { color: var(--ink); font-weight: 600; }
+  .tabbar .on::before { content: ""; position: absolute; top: -1px; left: 28%; right: 28%; height: 2px; background: var(--accent); }
+</style>
+</head>
+<body>
+  <h1 class="board-title">The JourneyMate app, <em>in the same voice.</em></h1>
+  <p class="board-sub">Editorial direction · matches the skill's trip page · mockup only, demo data</p>
+
+  <div class="board">
+
+    <!-- 01 Sign in -->
+    <div class="frame">
+      <div class="phone">
+        <div class="screen" style="padding-top:64px">
+          <p class="kicker">Trip planner</p>
+          <h1 class="h1" style="font-size:44px;margin-top:10px">Journey<em>Mate</em></h1>
+          <p class="body" style="margin-top:10px;font-family:var(--serif);font-size:19px">Plan less, <em style="color:var(--accent)">experience more.</em></p>
+
+          <div style="margin-top:34px">
+            <div class="field focus"><label>Email</label><div class="v ph">your.email@example.com</div></div>
+            <div class="field"><label>Password</label><div class="v" style="letter-spacing:.2em">••••••••</div></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:10px"><a class="back" style="font-weight:500;font-size:13px;color:var(--ink-soft)" href="#">Forgot password?</a></div>
+          <div style="margin-top:20px;display:grid;gap:10px">
+            <div class="btn split"><span>Sign in</span><span>→</span></div>
+            <div class="btns"><div class="btn line">Google</div><div class="btn line">Facebook</div></div>
+          </div>
+          <p class="body" style="margin-top:26px;font-size:13.5px;text-align:center">No account? <a class="textlink" href="#">Sign up</a> &nbsp;·&nbsp; <a class="textlink" href="#">Try the demo</a></p>
+        </div>
+      </div>
+      <p class="caption">01 · Sign in<small>Wordmark instead of the robot logo; underline fields</small></p>
+    </div>
+
+    <!-- 02 MyJourney -->
+    <div class="frame">
+      <div class="phone">
+        <div class="screen">
+          <div class="topbar"><span class="wordmark">Journey<em>Mate</em></span><a class="textlink" href="#">New trip</a></div>
+          <p class="kicker">Your trips</p>
+          <h2 class="h1" style="margin-top:8px">Four places, <em>one summer.</em></h2>
+          <div class="filters"><span class="on">Upcoming</span><span>Completed</span><span>Cancelled</span></div>
+          <div class="row" style="border-top:0">
+            <span class="name" style="font-style:italic;font-size:22px">Brisbane</span><span class="end accent">IN 5 DAYS →</span>
+            <span class="sub">11 – 13 Dec 2026 · 2 nights</span>
+          </div>
+          <div class="row"><span class="name" style="font-size:22px">Gold Coast</span><span class="end">→</span><span class="sub">25 – 29 Dec 2026 · 4 nights</span></div>
+          <div class="row"><span class="name" style="font-size:22px">Sunshine Coast</span><span class="end">→</span><span class="sub">12 – 15 Jan 2027 · 3 nights</span></div>
+          <div class="row"><span class="name" style="font-size:22px">Sydney</span><span class="end">→</span><span class="sub">18 – 22 Feb 2027 · 4 nights</span></div>
+          <div class="note-strip"><span><b>6 places</b> waiting for your review · earn tokens</span><span>→</span></div>
+        </div>
+        <div class="ask">Ask <small>22</small></div>
+        <nav class="tabbar"><span class="on">Trips</span><span>Planner</span><span>Map</span><span>Profile</span></nav>
+      </div>
+      <p class="caption">02 · MyJourney<small>No cards or "View details" buttons: the whole row opens the trip. The robot button becomes a small "Ask" with your token count</small></p>
+    </div>
+
+    <!-- 03 Trip detail -->
+    <div class="frame">
+      <div class="phone">
+        <div class="hero">
+          <div class="bar"><span>← Trips</span><span>Share</span></div>
+          <p class="kicker">Upcoming · in 5 days</p>
+          <h2 class="h1" style="margin-top:6px">Brisbane</h2>
+          <p class="meta" style="margin-top:8px">Fri 11 – Sun 13 Dec 2026 · 2 nights</p>
+        </div>
+        <div class="screen" style="padding-top:0">
+          <div class="facts" style="border-top:0">
+            <div><b>$120</b><span>Per day</span></div>
+            <div><b>$360</b><span>Budget</span></div>
+            <div class="accent"><b>$260</b><span>Spent</span></div>
+          </div>
+          <div class="meter"><i style="width:72%"></i></div>
+
+          <div class="section"><h3 class="h2">Stops</h3><span class="meta">3</span></div>
+          <div class="row"><span class="name">QAGOMA</span><span class="end x">×</span><span class="sub">Sights · South Brisbane</span></div>
+          <div class="row"><span class="name">South Bank Parklands</span><span class="end x">×</span><span class="sub">Nature · South Brisbane</span></div>
+          <div class="row"><span class="name">Eat Street Northshore</span><span class="end x">×</span><span class="sub">Food · Hamilton</span></div>
+          <p style="margin-top:12px"><a class="textlink" href="#">+ Add stops</a></p>
+
+          <div class="section"><h3 class="h2">Notes</h3><span class="meta">Edit</span></div>
+          <p class="body" style="font-size:14px">South Bank · QAGOMA · CityCat</p>
+
+          <div class="btns" style="margin-top:18px"><div class="btn">Open map ↗</div><div class="btn line" style="white-space:nowrap;font-size:13px">Save as template</div></div>
+          <p style="margin-top:14px;text-align:center"><a class="back" style="font-weight:500;font-size:13px;color:var(--ink-faint);text-decoration:underline" href="#">Cancel trip</a></p>
+        </div>
+        <nav class="tabbar"><span>Trips</span><span class="on">Planner</span><span>Map</span><span>Profile</span></nav>
+      </div>
+      <p class="caption">03 · Trip detail<small>Same ink header as the skill page. Budget as three figures over a thin bar; "Cancel trip" demoted to a quiet link</small></p>
+    </div>
+
+    <!-- 04 New trip -->
+    <div class="frame">
+      <div class="phone">
+        <div class="screen">
+          <div class="topbar"><a class="back" href="#">← Back</a><span class="meta">Step 1 of 2</span></div>
+          <p class="kicker" style="margin-top:10px">New trip</p>
+          <h2 class="h1" style="margin-top:8px">Where are you <em>heading?</em></h2>
+          <div style="margin-top:20px">
+            <div class="field focus"><label>Destination</label><div class="v ph">e.g. Brisbane</div></div>
+            <div class="row2">
+              <div class="field"><label>From</label><div class="v">Sun 6 Dec</div></div>
+              <div class="field"><label>To</label><div class="v">Mon 7 Dec</div></div>
+            </div>
+            <div class="field"><label>Budget per day (AUD)</label><div class="v">$100</div></div>
+            <div class="field" style="border:0"><label>Notes</label><div class="v ph" style="font-size:17px">Add stops, food, activities…</div></div>
+          </div>
+          <div class="btn split" style="margin-top:18px"><span>Create trip</span><span>→</span></div>
+        </div>
+        <nav class="tabbar"><span>Trips</span><span class="on">Planner</span><span>Map</span><span>Profile</span></nav>
+      </div>
+      <p class="caption">04 · New trip<small>The app's real fields. The orange "+" in the tab bar goes: "New trip" sits in the top bar and the Planner tab</small></p>
+    </div>
+
+    <!-- 05 Map -->
+    <div class="frame">
+      <div class="phone">
+        <div class="screen">
+          <p class="kicker">Map</p>
+          <div class="search" style="margin-top:6px"><span class="v">Brisbane</span><a class="textlink" href="#">Search</a></div>
+          <div class="map">
+            <span class="ph">Google map, muted</span>
+            <div class="river"></div>
+            <span class="pin on" style="left:46%;top:52%"></span>
+            <span class="pin" style="left:38%;top:62%"></span>
+            <span class="pin" style="left:70%;top:24%"></span>
+            <span class="label" style="left:51%;top:49%">South Bank</span>
+            <span class="label" style="left:73%;top:20%">Hamilton</span>
+            <span class="locate">Use my location</span>
+          </div>
+          <div class="section"><h3 class="h2">Picks in <em>Brisbane</em></h3><a class="textlink" href="#" style="font-size:12.5px">Saved 8</a></div>
+          <div class="row"><span class="name">South Bank Parklands</span><span class="end">★ 4.8 &nbsp;♡</span><span class="sub">Nature · South Brisbane</span></div>
+          <div class="row"><span class="name">QAGOMA</span><span class="end">★ 4.7 &nbsp;♥</span><span class="sub">Sights · South Brisbane</span></div>
+          <div class="row"><span class="name">Lone Pine Koala Sanctuary</span><span class="end">★ 4.7 &nbsp;♡</span><span class="sub">Nature · Fig Tree Pocket</span></div>
+        </div>
+        <div class="ask">Ask <small>22</small></div>
+        <nav class="tabbar"><span>Trips</span><span>Planner</span><span class="on">Map</span><span>Profile</span></nav>
+      </div>
+      <p class="caption">05 · Map<small>Placeholder drawing: the real Google map would be toned down with a CSS filter so it sits in the palette</small></p>
+    </div>
+
+    <!-- 06 Profile -->
+    <div class="frame">
+      <div class="phone">
+        <div class="hero" style="padding-top:22px">
+          <div class="who">
+            <div class="avatar">D</div>
+            <div><h2 class="h1" style="font-size:26px">Demo Traveler</h2><p class="meta" style="margin-top:4px;text-transform:none">demo@journeymate.app</p></div>
+          </div>
+          <p class="kicker" style="margin-top:16px">3-day streak · 22 tokens</p>
+        </div>
+        <div class="screen" style="padding-top:0">
+          <div class="facts" style="border-top:0">
+            <div><b>4</b><span>Upcoming</span></div>
+            <div><b>4</b><span>Completed</span></div>
+            <div><b>3</b><span>Cancelled</span></div>
+          </div>
+          <div class="section"><h3 class="h2">Achievements</h3><span class="meta">4 / 7</span></div>
+          <div class="badges">
+            <div class="badge on">First Steps <span class="meta">Earned</span></div>
+            <div class="badge on">Explorer <span class="meta">Earned</span></div>
+            <div class="badge off">Critic <span class="meta">Locked</span></div>
+            <div class="badge on">Globetrotter <span class="meta">Earned</span></div>
+            <div class="badge off">On a Roll <span class="meta">Locked</span></div>
+            <div class="badge on">Budget Boss <span class="meta">Earned</span></div>
+            <div class="badge off">AI Buddy <span class="meta">Locked</span></div>
+          </div>
+          <div style="margin-top:18px">
+            <div class="row"><span class="name">My trips</span><span class="end">11 →</span></div>
+            <div class="row"><span class="name">Saved</span><span class="end">8 →</span></div>
+            <div class="row"><span class="name">My reviews</span><span class="end accent">6 TO WRITE →</span></div>
+          </div>
+        </div>
+        <nav class="tabbar"><span>Trips</span><span>Planner</span><span>Map</span><span class="on">Profile</span></nav>
+      </div>
+      <p class="caption">06 · Profile<small>Emoji badges become a two-column list: earned in the accent colour, locked greyed out</small></p>
+    </div>
+
+    <!-- 07 Wallet -->
+    <div class="frame">
+      <div class="phone">
+        <div class="screen">
+          <div class="topbar"><a class="back" href="#">← Profile</a><span class="meta">Wallet</span></div>
+          <div class="filters" style="margin-top:0"><span class="on">Tokens</span><span>Expenses</span></div>
+          <p class="kicker" style="margin-top:22px">AI tokens</p>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px">
+            <span style="font-family:var(--serif);font-size:64px;line-height:1">22</span>
+            <div class="btn" style="width:auto;min-height:44px;font-size:14px">Get daily token</div>
+          </div>
+          <p class="meta" style="margin-top:8px;text-transform:none;letter-spacing:.02em">Daily reward available</p>
+
+          <div class="section"><h3 class="h2">Ways to earn</h3></div>
+          <div class="row"><span class="name">Daily reward</span><span class="end accent">+1</span><span class="sub">Available now</span></div>
+          <div class="row"><span class="name">3-day streak</span><span class="end accent">+1 / +3</span><span class="sub">4 more days to +3</span></div>
+          <div class="row"><span class="name">Write a review</span><span class="end accent">+1</span><span class="sub">20+ characters · 0 / 3 today</span></div>
+          <div class="row"><span class="name">Complete a trip</span><span class="end accent">+2</span><span class="sub">Once per trip</span></div>
+          <div class="row"><span class="name">Achievements</span><span class="end accent">+1–3</span><span class="sub">4 / 7 unlocked</span></div>
+        </div>
+        <nav class="tabbar"><span>Trips</span><span>Planner</span><span>Map</span><span class="on">Profile</span></nav>
+      </div>
+      <p class="caption">07 · Wallet<small>The token count as one big serif number instead of a coin emoji</small></p>
+    </div>
+
+    <!-- 08 AI suggestion -->
+    <div class="frame">
+      <div class="phone">
+        <div class="hero">
+          <div class="bar"><span>← Trips</span><span>Share</span></div>
+          <p class="kicker">Upcoming · in 5 days</p>
+          <h2 class="h1" style="margin-top:6px">Brisbane</h2>
+          <p class="meta" style="margin-top:8px">Fri 11 – Sun 13 Dec 2026 · 2 nights</p>
+        </div>
+        <div class="screen" style="padding-top:0">
+          <div class="facts" style="border-top:0">
+            <div><b>$120</b><span>Per day</span></div>
+            <div><b>$360</b><span>Budget</span></div>
+            <div class="accent"><b>$260</b><span>Spent</span></div>
+          </div>
+          <div class="meter"><i style="width:72%"></i></div>
+          <div class="section"><h3 class="h2">Stops</h3><span class="meta">3</span></div>
+          <div class="row"><span class="name">QAGOMA</span><span class="end x">×</span><span class="sub">Sights · South Brisbane</span></div>
+          <div class="row"><span class="name">South Bank Parklands</span><span class="end x">×</span><span class="sub">Nature · South Brisbane</span></div>
+          <div class="row"><span class="name">Eat Street Northshore</span><span class="end x">×</span><span class="sub">Food · Hamilton</span></div>
+        </div>
+        <nav class="tabbar"><span>Trips</span><span class="on">Planner</span><span>Map</span><span>Profile</span></nav>
+        <div class="scrim"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="head"><p class="kicker">Suggestion · Traffic</p><span class="meta" style="text-transform:none">22 tokens · ✕</span></div>
+          <p class="quote">Traffic usually peaks around 5pm. Consider an earlier dinner close to where you are staying.</p>
+          <p class="meta" style="margin-top:10px">Applies to Brisbane</p>
+          <div class="three">
+            <div class="btn line">Another</div>
+            <div class="btn line">Save</div>
+            <div class="btn">Apply · 1 token</div>
+          </div>
+          <p style="margin-top:14px;text-align:center"><a class="textlink" href="#" style="font-size:13px">Get daily token (+1)</a></p>
+        </div>
+      </div>
+      <p class="caption">08 · AI suggestion<small>A bottom sheet with the tip set as a pull quote. No robot, no gradient chip</small></p>
+    </div>
+
+  </div>
+</body>
+</html>

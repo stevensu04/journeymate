@@ -39,11 +39,11 @@ function renderAi() {
                 <span class="ai-chip">${esc(s.chip)}</span>
                 <div class="ai-text">${esc(s.text)}</div>
             </div>
-            <div class="ai-target">${target ? `Applies to: <b>${esc(target.city)}</b>` : 'Create a trip to apply suggestions.'}</div>
+            <div class="ai-target">${target ? `Applies to <b>${esc(target.city)}</b>` : 'Create a trip to apply suggestions'}</div>
             <div class="ai-actions three">
                 <button class="btn outline" id="aiNext">Another</button>
-                <button class="btn outline" id="aiSave" ${saved ? 'disabled' : ''}>${saved ? 'Saved ✓' : '🔖 Save'}</button>
-                <button class="btn" id="aiApply" ${target && store.balance() > 0 ? '' : 'disabled'}>Apply 🪙1</button>
+                <button class="btn outline" id="aiSave" ${saved ? 'disabled' : ''}>${saved ? 'Saved' : 'Save'}</button>
+                <button class="btn" id="aiApply" ${target && store.balance() > 0 ? '' : 'disabled'}>Apply · 1 token</button>
             </div>
         </div>
     `;
