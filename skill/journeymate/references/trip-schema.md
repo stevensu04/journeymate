@@ -6,7 +6,7 @@
 {
   "title": "Brisbane long weekend",   // * shown in the header
   "city": "Brisbane",                 // * used for map searches
-  "emoji": "🌉",                      //   header icon and favicon
+  "emoji": "🌉",                      //   favicon only (the page shows no emoji)
   "id": "brisbane-weekend-2026-12",   // + <slug>-<YYYY-MM of the first day>
   "currency": "AUD",                  //   ISO 4217 code, default AUD
   "budgetPerDay": 150,                // + per person, in `currency` (scope: SKILL.md step 1)
@@ -16,14 +16,14 @@
   "days": [                           // * in date order, one entry per date
     {
       "date": "2026-12-18",           // * YYYY-MM-DD
-      "title": "South Bank and the river",
+      "title": "South Bank and the river",  // the page header; text after the last " and " (or ", ") is set in italics
       "backup": "If it rains: swap the lagoon for the Queensland Museum next door (free, est.).",  // + every day
       "items": [                      //   in time order
         {
           "time": "09:00",            //   24-hour HH:MM
           "name": "QAGOMA",           // * place or activity
           "category": "sight",        //   food | cafe | sight | nature | shopping | transport | stay | activity
-          "emoji": "🖼️",              //   optional, otherwise picked from category
+          "emoji": "🖼️",              //   optional, not shown on the page (kept so older files still load)
           "area": "South Brisbane",   //   suburb or neighbourhood
           "duration": "2 h",
           "note": "Go early, it's quieter before 10am.",
