@@ -5,42 +5,48 @@ description: Plans a day-by-day trip itinerary and delivers it as a single offli
 
 # JourneyMate
 
-Turn a trip request into `<trip>.json` (the plan) and `<trip>.html` (a self-contained page they open on their phone). The page works offline and saves their ticks and expenses on the device.
+Turn a trip request into `<slug>.json` (the plan) and `<slug>.html` (a self-contained page for their phone). The page works offline and saves ticks and expenses on the device, keyed by the trip `id`.
 
-Files in this skill:
-- `references/planning-rules.md`: how to shape each day. Read it before drafting.
+Paths below are relative to this skill's folder (the one holding this file):
+- `references/planning-rules.md`: how to shape days, costs and honesty. Read it before drafting.
 - `references/trip-schema.md`: the JSON format `render.py` expects.
-- `references/places-qld.json`: 38 hand-picked places in Brisbane, the Gold Coast, the Sunshine Coast (including Noosa) and Cairns. Use it for Queensland trips. It has no opening hours or prices.
-- `render.py`: turns the JSON into the page. Standard-library Python 3, no network.
-- `template.html`: the page itself. You don't need to edit it.
+- `references/places-qld.json`: 38 hand-picked places in Brisbane, the Gold Coast, the Sunshine Coast (including Noosa) and Cairns. No opening hours or prices.
+- `render.py`: validates the JSON and builds the page. Standard-library Python 3, no network.
+- `template.html`: the page. Never edit it; everything trip-specific goes in the JSON.
 
 ## Workflow
 
-1. **Get the basics.** You need the destination and dates (or a number of days). Also useful: where they're travelling from and when they arrive, who's going, budget per day and currency (assume it covers everything including accommodation unless they say otherwise), interests, pace, where they're staying, anything to avoid. Ask once, in a single short message, for whatever is missing and matters. For anything else, pick a sensible default and list it under "Assumptions" in your reply.
+1. **Get the basics.** You need three things: destination, calendar dates (not just a length: season, weekdays and market days depend on them) and budget. If any is missing, ask once, in one short message that also invites arrival/departure times, who's going, interests, pace and where they're staying. Then wait. If all three are given, don't ask. Default everything else and list it under "Assumptions" in your reply. If they decline, assume the trip starts next Saturday and use a typical mid-range budget for the destination, and say so.
 
-2. **Draft the plan** following `references/planning-rules.md`. For Queensland destinations, start from `references/places-qld.json` and add other places as needed.
+   **The budget**, unless they say otherwise: per person, in the destination's currency (convert once if needed and say so), covering accommodation, meals, tickets and all transport from arrival to departure.
+   - Given per day: the flight or intercity trip from home and back is not included (on a day trip that return fare is). "$300 a day for the two of us" means `"budgetPerDay": 150`.
+   - Given as a total: it includes the trip from home. Cost that leg on its `transport` item and set `budgetPerDay` to total ÷ people ÷ days. "$1,200 for the two of us, 3 days" means `"budgetPerDay": 200`.
 
-3. **Check facts if you can.** If you have web search, check opening days and ticket prices for the paid or time-sensitive items. If you can't check something, mark the price `"costNote": "est."` and phrase hours as advice. Never invent bookings, prices or hours.
+2. **Draft the plan** following `references/planning-rules.md`. For Queensland, start from `references/places-qld.json` and add other places as needed.
 
-4. **Write the JSON** to `<slug>.json` in the current directory (or where the user asked), following `references/trip-schema.md`. Use a short kebab-case slug, for example `brisbane-weekend.json`, and always set `id` (for example `brisbane-weekend-2026-12`).
+3. **Check facts if you can.** With web search, check opening days, hours and prices for the paid or date-sensitive stops. Without it, follow the Honesty rules in planning-rules.md.
 
-5. **Render the page:**
+4. **Write the JSON** to `<slug>.json` in the current working directory, unless the user named another place. Use a short kebab-case slug (`brisbane-weekend`); if that file already holds a different trip, add a suffix instead of overwriting it.
+
+5. **Render:** `python3 <skill folder>/render.py <slug>.json`. It writes the `.html` next to the JSON and prints its path. On an error, fix the JSON and rerun.
+
+6. **Check the budget** (the same sum as the page's "Planned"):
    ```bash
-   python3 <this skill's folder>/render.py brisbane-weekend.json
+   python3 -c "import json,sys;t=json.load(open(sys.argv[1]));print(sum(i.get('cost') or 0 for d in t['days'] for i in d.get('items') or []),'of',t['budgetPerDay']*len(t['days']))" <slug>.json
    ```
-   If it reports an error, fix the JSON and run it again.
+   If it's over the limit in planning-rules.md (Costs), fix it as that section says and repeat steps 5 and 6.
 
-6. **Reply briefly:**
+7. **Reply briefly:**
    - A few lines per day: the day's title and its main stops.
-   - The budget picture: planned costs against their budget.
+   - Budget: the step 6 numbers, what the budget covers, and what isn't itemised.
+   - Which prices and hours you checked and which are estimates, plus anything to book ahead.
    - Assumptions you made.
-   - Where the `.html` file is (render.py prints the full path), and how to get it onto a phone: AirDrop it, email it to themselves, or put it on any static host. It works offline once opened. On iPhone, "Add to Home Screen" from Safari makes it feel like an app.
+   - The `.html` path, and how to get it onto a phone: AirDrop it, email it to themselves, or put it on any static host. It works offline once opened. On iPhone, "Add to Home Screen" from Safari makes it feel like an app.
 
 ## Editing an existing trip
 
-When they ask for changes ("swap day 2", "cheaper dinner"), edit the existing JSON and render again. Keep the same `id` so the ticks and expenses already saved on their phone carry over.
+When they ask for changes ("swap day 2", "cheaper dinner"), edit the existing JSON, keep its filename and `id` (so ticks and expenses saved on their phone carry over), then repeat steps 5 and 6.
 
 ## Don't
 
-- Don't edit `template.html` for a single trip. Everything trip-specific belongs in the JSON.
 - Don't put personal details (passport numbers, booking references, home address) in the JSON. The page is a plain file that's easy to share.

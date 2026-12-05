@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -85,8 +86,10 @@ def main():
     # "</" would end the <script> block early, so escape it inside the JSON
     data = json.dumps(trip, ensure_ascii=False, indent=1).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8")
-    page = page.replace("__TRIP_TITLE__", html.escape(trip["title"]), 1)
-    page = page.replace("__TRIP_JSON__", data, 1)
+    # One pass, so text inserted for one placeholder is never scanned for the other.
+    # A function (not a replacement string) keeps re.sub from touching backslashes in the JSON.
+    fills = {"__TRIP_TITLE__": html.escape(trip["title"]), "__TRIP_JSON__": data}
+    page = re.sub("__TRIP_(?:TITLE|JSON)__", lambda m: fills.pop(m[0], m[0]), page)
 
     out = args.output or args.trip.with_suffix(".html")
     out.write_text(page, encoding="utf-8")
