@@ -1,0 +1,306 @@
+[
+ {
+  "name": "South Bank Parklands",
+  "city": "Brisbane",
+  "area": "South Brisbane",
+  "category": "nature",
+  "emoji": "🌳",
+  "blurb": "Riverside parklands with Streets Beach, a free man-made lagoon in the city."
+ },
+ {
+  "name": "QAGOMA",
+  "city": "Brisbane",
+  "area": "South Brisbane",
+  "category": "sight",
+  "emoji": "🖼️",
+  "blurb": "Queensland Art Gallery and Gallery of Modern Art. Free general entry."
+ },
+ {
+  "name": "Queensland Museum",
+  "city": "Brisbane",
+  "area": "South Brisbane",
+  "category": "sight",
+  "emoji": "🦕",
+  "blurb": "Natural history, dinosaurs and hands-on science. A great rainy-day pick."
+ },
+ {
+  "name": "Lone Pine Koala Sanctuary",
+  "city": "Brisbane",
+  "area": "Fig Tree Pocket",
+  "category": "nature",
+  "emoji": "🐨",
+  "blurb": "Koalas, kangaroos and platypus. Reachable by a river cruise from the CBD."
+ },
+ {
+  "name": "Mt Coot-tha Lookout",
+  "city": "Brisbane",
+  "area": "Mount Coot-tha",
+  "category": "nature",
+  "emoji": "🌄",
+  "blurb": "The best panorama of the city skyline, especially at sunset."
+ },
+ {
+  "name": "Story Bridge Climb",
+  "city": "Brisbane",
+  "area": "Kangaroo Point",
+  "category": "sight",
+  "emoji": "🌉",
+  "blurb": "Guided climb over Brisbane's heritage-listed cantilever bridge."
+ },
+ {
+  "name": "Kangaroo Point Cliffs",
+  "city": "Brisbane",
+  "area": "Kangaroo Point",
+  "category": "nature",
+  "emoji": "🧗",
+  "blurb": "River views, picnic spots and floodlit rock climbing."
+ },
+ {
+  "name": "Howard Smith Wharves",
+  "city": "Brisbane",
+  "area": "Brisbane City",
+  "category": "food",
+  "emoji": "🍻",
+  "blurb": "Riverfront dining and drinks right under the Story Bridge."
+ },
+ {
+  "name": "Eat Street Northshore",
+  "city": "Brisbane",
+  "area": "Hamilton",
+  "category": "food",
+  "emoji": "🌮",
+  "blurb": "Shipping-container night market with street food and live music on weekends."
+ },
+ {
+  "name": "Fish Lane",
+  "city": "Brisbane",
+  "area": "South Brisbane",
+  "category": "food",
+  "emoji": "🍜",
+  "blurb": "Laneway of street art, small bars and restaurants."
+ },
+ {
+  "name": "James Street",
+  "city": "Brisbane",
+  "area": "Fortitude Valley",
+  "category": "shopping",
+  "emoji": "👜",
+  "blurb": "Boutique fashion, homewares and leafy dining."
+ },
+ {
+  "name": "Queen Street Mall",
+  "city": "Brisbane",
+  "area": "Brisbane City",
+  "category": "shopping",
+  "emoji": "🛍️",
+  "blurb": "The CBD's main pedestrian shopping strip."
+ },
+ {
+  "name": "City Botanic Gardens",
+  "city": "Brisbane",
+  "area": "Brisbane City",
+  "category": "nature",
+  "emoji": "🌺",
+  "blurb": "Heritage gardens on the river bend, next to QUT Gardens Point."
+ },
+ {
+  "name": "Brisbane Powerhouse",
+  "city": "Brisbane",
+  "area": "New Farm",
+  "category": "sight",
+  "emoji": "🎭",
+  "blurb": "Former power station turned arts venue, beside New Farm Park."
+ },
+ {
+  "name": "CityCat Ferry",
+  "city": "Brisbane",
+  "area": "Brisbane River",
+  "category": "sight",
+  "emoji": "⛴️",
+  "blurb": "The cheapest river cruise in town. Ride end to end for the views."
+ },
+ {
+  "name": "West End Cafés",
+  "city": "Brisbane",
+  "area": "West End",
+  "category": "cafe",
+  "emoji": "☕",
+  "blurb": "Boundary Street's independent coffee spots and brunch places."
+ },
+ {
+  "name": "Paddington Cafés",
+  "city": "Brisbane",
+  "area": "Paddington",
+  "category": "cafe",
+  "emoji": "🥐",
+  "blurb": "Brunch along Given Terrace among the old Queenslander houses."
+ },
+ {
+  "name": "Surfers Paradise Beach",
+  "city": "Gold Coast",
+  "area": "Surfers Paradise",
+  "category": "nature",
+  "emoji": "🏖️",
+  "blurb": "The Gold Coast's famous patrolled beach, steps from the high-rises."
+ },
+ {
+  "name": "SkyPoint Observation Deck",
+  "city": "Gold Coast",
+  "area": "Surfers Paradise",
+  "category": "sight",
+  "emoji": "🏙️",
+  "blurb": "Coastline views from level 77 of the Q1 tower."
+ },
+ {
+  "name": "Burleigh Head National Park",
+  "city": "Gold Coast",
+  "area": "Burleigh Heads",
+  "category": "nature",
+  "emoji": "🌊",
+  "blurb": "Easy headland walk with surf breaks below and whale sightings in winter."
+ },
+ {
+  "name": "Currumbin Wildlife Sanctuary",
+  "city": "Gold Coast",
+  "area": "Currumbin",
+  "category": "nature",
+  "emoji": "🦜",
+  "blurb": "Native animals, a wildlife hospital and rainbow lorikeet feeding."
+ },
+ {
+  "name": "Springbrook National Park",
+  "city": "Gold Coast",
+  "area": "Hinterland",
+  "category": "nature",
+  "emoji": "💧",
+  "blurb": "Rainforest waterfalls and the glow worms of the Natural Bridge."
+ },
+ {
+  "name": "Miami Marketta",
+  "city": "Gold Coast",
+  "area": "Miami",
+  "category": "food",
+  "emoji": "🍢",
+  "blurb": "Street-food night market with live music in an old warehouse."
+ },
+ {
+  "name": "Pacific Fair",
+  "city": "Gold Coast",
+  "area": "Broadbeach",
+  "category": "shopping",
+  "emoji": "🛍️",
+  "blurb": "The coast's largest shopping centre, next to the light rail."
+ },
+ {
+  "name": "Burleigh Cafés",
+  "city": "Gold Coast",
+  "area": "Burleigh Heads",
+  "category": "cafe",
+  "emoji": "☕",
+  "blurb": "Beachside coffee and brunch around James Street, Burleigh."
+ },
+ {
+  "name": "Sea World",
+  "city": "Gold Coast",
+  "area": "Main Beach",
+  "category": "sight",
+  "emoji": "🐬",
+  "blurb": "Marine park with rides and animal presentations on The Spit."
+ },
+ {
+  "name": "Noosa National Park",
+  "city": "Sunshine Coast",
+  "area": "Noosa Heads",
+  "category": "nature",
+  "emoji": "🌴",
+  "blurb": "Coastal walk past secluded bays. Look out for koalas and dolphins."
+ },
+ {
+  "name": "Hastings Street",
+  "city": "Sunshine Coast",
+  "area": "Noosa Heads",
+  "category": "shopping",
+  "emoji": "🕶️",
+  "blurb": "Boutiques and restaurants a block from Noosa Main Beach."
+ },
+ {
+  "name": "Australia Zoo",
+  "city": "Sunshine Coast",
+  "area": "Beerwah",
+  "category": "nature",
+  "emoji": "🐊",
+  "blurb": "The Irwin family's famous zoo with daily crocodile shows."
+ },
+ {
+  "name": "Mooloolaba Beach",
+  "city": "Sunshine Coast",
+  "area": "Mooloolaba",
+  "category": "nature",
+  "emoji": "🏝️",
+  "blurb": "Calm, north-facing beach that suits families and swimmers."
+ },
+ {
+  "name": "Eumundi Markets",
+  "city": "Sunshine Coast",
+  "area": "Eumundi",
+  "category": "shopping",
+  "emoji": "🧺",
+  "blurb": "Artisan market with handmade goods and food stalls, Wednesdays and Saturdays."
+ },
+ {
+  "name": "Glass House Mountains Lookout",
+  "city": "Sunshine Coast",
+  "area": "Glass House Mountains",
+  "category": "nature",
+  "emoji": "⛰️",
+  "blurb": "Views over volcanic peaks with short bushwalks nearby."
+ },
+ {
+  "name": "Mooloolaba Esplanade Cafés",
+  "city": "Sunshine Coast",
+  "area": "Mooloolaba",
+  "category": "cafe",
+  "emoji": "🧁",
+  "blurb": "Ocean-view breakfasts along the Esplanade."
+ },
+ {
+  "name": "Noosa Everglades",
+  "city": "Sunshine Coast",
+  "area": "Boreen Point",
+  "category": "nature",
+  "emoji": "🛶",
+  "blurb": "Kayak the \"river of mirrors\" through quiet wetlands."
+ },
+ {
+  "name": "Great Barrier Reef Day Trip",
+  "city": "Cairns",
+  "area": "Outer Reef",
+  "category": "nature",
+  "emoji": "🐠",
+  "blurb": "Snorkel or dive the outer reef on a full-day boat trip."
+ },
+ {
+  "name": "Cairns Esplanade Lagoon",
+  "city": "Cairns",
+  "area": "Cairns City",
+  "category": "nature",
+  "emoji": "🏊",
+  "blurb": "Free saltwater swimming lagoon on the waterfront."
+ },
+ {
+  "name": "Kuranda Scenic Railway",
+  "city": "Cairns",
+  "area": "Kuranda",
+  "category": "sight",
+  "emoji": "🚂",
+  "blurb": "Heritage train through rainforest gorges to the village of Kuranda."
+ },
+ {
+  "name": "Cairns Night Markets",
+  "city": "Cairns",
+  "area": "Cairns City",
+  "category": "food",
+  "emoji": "🍡",
+  "blurb": "Food court, souvenirs and massages every evening."
+ }
+]

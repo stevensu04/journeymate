@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ff8a2a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Brisbane long weekend · JourneyMate</title>
+    <style>
+        /* JourneyMate itinerary page: one self-contained file, works offline. */
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --primary: #ff8a2a;
+            --primary-600: #f77a10;
+            --teal: #0aa3a0;
+            --text: #0f172a;
+            --muted: #576275;
+            --line: #e2e8f0;
+            --ring: rgba(255, 138, 42, 0.3);
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+            --container: 420px;
+            --pad: 16px;
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            color: var(--text);
+            background: radial-gradient(1200px 800px at 20% -10%, #fff1e7 0%, transparent 50%), var(--bg);
+            -webkit-tap-highlight-color: transparent;
+        }
+        button, input, select { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+        [hidden] { display: none !important; }
+
+        /* Phone frame on desktop, full screen on a phone */
+        .shell {
+            position: relative;
+            max-width: var(--container);
+            height: min(100dvh, 820px);
+            margin: max(8px, calc((100dvh - 820px) / 2)) auto 8px;
+            background: var(--bg);
+            border: 1px solid #e6e9ef;
+            border-radius: 28px;
+            box-shadow: 0 24px 60px rgba(2, 6, 23, .15);
+            overflow: hidden;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+        @media (max-width: 500px) {
+            .shell { max-width: none; height: 100dvh; margin: 0; border: 0; border-radius: 0; box-shadow: none; padding-top: env(safe-area-inset-top); }
+        }
+
+        /* Header */
+        .hero { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 16px var(--pad) 12px; }
+        .hero-thumb { width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center; font-size: 32px; background: linear-gradient(150deg, #dbeafe, #fef3c7); }
+        .hero h1 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
+        .hero p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+        .main { overflow: auto; overscroll-behavior: contain; padding: 0 var(--pad) 24px; }
+        .section-title { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 10px; }
+        .section-title h2 { margin: 0; font-size: 17px; font-weight: 800; }
+        .section-title span { color: var(--muted); font-size: 13px; }
+        .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+        .muted { color: var(--muted); }
+        .summary { margin: 0; font-size: 14px; line-height: 1.5; color: #334155; }
+
+        /* Day chips */
+        .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
+        .days::-webkit-scrollbar { display: none; }
+        .day-chip { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 8px 12px; text-align: left; display: grid; gap: 2px; min-width: 76px; }
+        .day-chip b { font-size: 13px; }
+        .day-chip small { font-size: 11px; color: var(--muted); }
+        .day-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .day-chip[aria-pressed="true"] small { color: #fff3e8; }
+        .day-chip.today:not([aria-pressed="true"]) { border-color: var(--primary); }
+
+        /* Progress bar */
+        .bar { height: 8px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+        .bar > i { display: block; height: 100%; background: var(--teal); border-radius: inherit; transition: width .25s ease; }
+        .bar.over > i { background: #ef4444; }
+
+        /* Itinerary items */
+        .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+        .item { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: start; background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 12px; }
+        .item-time { font-size: 12px; font-weight: 800; color: var(--primary-600); padding-top: 3px; }
+        .item-body { min-width: 0; display: grid; gap: 3px; }
+        .item-name { font-weight: 700; font-size: 15px; }
+        .item-meta { font-size: 12px; color: var(--muted); }
+        .item-note { font-size: 13px; color: #334155; line-height: 1.45; }
+        .item-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+        .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #ecfeff; color: #075985; border: 1px solid #bae6fd; text-decoration: none; }
+        .pill.cost { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+        .check { appearance: none; width: 26px; height: 26px; border-radius: 999px; border: 2px solid var(--line); background: #fff; display: grid; place-items: center; margin-top: 2px; }
+        .check:checked { background: var(--teal); border-color: var(--teal); }
+        .check:checked::after { content: "✓"; color: #fff; font-weight: 900; font-size: 14px; }
+        .item.done .item-name { text-decoration: line-through; color: var(--muted); }
+        .item.done { opacity: .75; }
+
+        .backup { margin-top: 12px; display: grid; grid-template-columns: 28px 1fr; gap: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 14px; padding: 12px; font-size: 13px; line-height: 1.45; }
+        .backup b { display: block; margin-bottom: 2px; }
+
+        /* Budget */
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .stat { background: #f8fafc; border-radius: 12px; padding: 10px; }
+        .stat small { display: block; font-size: 11px; color: var(--muted); }
+        .stat b { font-size: 16px; }
+        .cats { display: grid; gap: 8px; margin-top: 12px; }
+        .cat-row { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
+        .cat-row .bar { grid-column: 2 / 4; height: 6px; }
+        .form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .form .wide { grid-column: 1 / -1; }
+        .input { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; font-size: 16px; outline: none; }
+        .input:focus { border-color: var(--primary); box-shadow: 0 0 0 5px var(--ring); }
+        .btn { border: 0; border-radius: 14px; padding: 13px 16px; font-weight: 700; background: var(--primary); color: #fff; width: 100%; }
+        .btn:hover { background: var(--primary-600); }
+        .btn.ghost { background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; padding: 8px; }
+        .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+        .row { display: grid; grid-template-columns: 28px 1fr auto auto; gap: 8px; align-items: center; background: #f8fafc; border-radius: 12px; padding: 8px 10px; font-size: 14px; }
+        .row small { display: block; color: var(--muted); font-size: 12px; }
+        .x { border: 0; background: #e2e8f0; width: 26px; height: 26px; border-radius: 999px; }
+
+        /* Tips */
+        .tip { display: grid; gap: 8px; }
+        .chip { justify-self: start; background: linear-gradient(135deg, #00b3c6, #007e95); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+        .tip p { margin: 0; font-size: 14px; line-height: 1.5; }
+
+        /* Packing */
+        .pack { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); font-size: 15px; }
+        .pack:has(.check:checked) span { text-decoration: line-through; color: var(--muted); }
+
+        .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+        .foot a { color: inherit; }
+
+        /* Bottom nav */
+        .nav { background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 30px rgba(17, 24, 39, .08); padding: 6px 10px max(env(safe-area-inset-bottom), 6px); display: grid; grid-template-columns: repeat(4, 1fr); }
+        .tab { appearance: none; background: transparent; border: 0; display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 12px; }
+        .tab .icon { font-size: 20px; line-height: 1; }
+        .tab .label { font-size: 12px; }
+        .tab[aria-selected="true"] { background: #f1f5f9; font-weight: 700; }
+
+        .empty { text-align: center; padding: 40px 20px; }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <header class="hero" id="hero"></header>
+        <main class="main" id="view" tabindex="-1"></main>
+        <nav class="nav" role="tablist" aria-label="Sections">
+            <button class="tab" role="tab" data-tab="plan"><span class="icon" aria-hidden="true">🗓️</span><span class="label">Plan</span></button>
+            <button class="tab" role="tab" data-tab="budget"><span class="icon" aria-hidden="true">💰</span><span class="label">Budget</span></button>
+            <button class="tab" role="tab" data-tab="tips"><span class="icon" aria-hidden="true">💡</span><span class="label">Tips</span></button>
+            <button class="tab" role="tab" data-tab="pack"><span class="icon" aria-hidden="true">🎒</span><span class="label">Pack</span></button>
+        </nav>
+    </div>
+
+    <!-- render.py replaces the placeholder below with the trip JSON -->
+    <script type="application/json" id="trip-data">{
+ "id": "brisbane-weekend-2026-12",
+ "title": "Brisbane long weekend",
+ "city": "Brisbane",
+ "emoji": "🌉",
+ "currency": "AUD",
+ "budgetPerDay": 150,
+ "travellers": 2,
+ "summary": "Three easy days based in South Brisbane: galleries and the river on Friday, koalas and a night market on Saturday, the city lookout and a riverside lunch before heading home on Sunday. December is hot and stormy, so outdoor stops sit in the mornings and every day has an indoor backup.",
+ "days": [
+  {
+   "date": "2026-12-18",
+   "title": "South Bank and the galleries",
+   "backup": "If an afternoon storm rolls in, skip the lagoon and spend the time at the Queensland Museum next door to QAGOMA (free general entry).",
+   "items": [
+    {
+     "time": "14:00",
+     "name": "Check in, South Brisbane",
+     "category": "stay",
+     "area": "South Brisbane",
+     "note": "Staying here keeps South Bank, the galleries and Fish Lane all within walking distance.",
+     "cost": 160,
+     "costNote": "2 nights, est."
+    },
+    {
+     "time": "15:00",
+     "name": "QAGOMA",
+     "category": "sight",
+     "emoji": "🖼️",
+     "area": "South Brisbane",
+     "duration": "1.5 h",
+     "note": "Queensland Art Gallery and Gallery of Modern Art. General entry is free; some exhibitions are ticketed.",
+     "cost": 0,
+     "mapQuery": "QAGOMA, Stanley Place, South Brisbane"
+    },
+    {
+     "time": "17:00",
+     "name": "Streets Beach swim",
+     "category": "nature",
+     "emoji": "🏖️",
+     "area": "South Bank Parklands",
+     "duration": "1 h",
+     "note": "Free man-made lagoon in the parklands. Bring your swimmers.",
+     "cost": 0,
+     "mapQuery": "Streets Beach, South Bank Parklands"
+    },
+    {
+     "time": "18:30",
+     "name": "Dinner on Fish Lane",
+     "category": "food",
+     "emoji": "🍜",
+     "area": "South Brisbane",
+     "note": "Laneway of street art, small bars and restaurants, a 5-minute walk from South Bank.",
+     "cost": 35,
+     "costNote": "est.",
+     "mapQuery": "Fish Lane, South Brisbane"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Koalas and a night market",
+   "backup": "If it's pouring, swap Kangaroo Point for the Museum of Brisbane in City Hall (free) and catch Eat Street later when it clears.",
+   "items": [
+    {
+     "time": "08:30",
+     "name": "Bus to Fig Tree Pocket",
+     "category": "transport",
+     "duration": "35 min",
+     "note": "Check the Translink journey planner the night before. Go early: Lone Pine is quieter before 10am."
+    },
+    {
+     "time": "09:00",
+     "name": "Lone Pine Koala Sanctuary",
+     "category": "nature",
+     "emoji": "🐨",
+     "area": "Fig Tree Pocket",
+     "duration": "3 h",
+     "note": "Koalas, kangaroos you can feed, and platypus. Book online to save queuing.",
+     "cost": 60,
+     "costNote": "est.",
+     "mapQuery": "Lone Pine Koala Sanctuary, Fig Tree Pocket"
+    },
+    {
+     "time": "13:00",
+     "name": "Lunch in West End",
+     "category": "cafe",
+     "emoji": "☕",
+     "area": "West End",
+     "note": "Boundary Street's independent cafés, on the way back into town.",
+     "cost": 25,
+     "costNote": "est.",
+     "mapQuery": "Boundary Street, West End, Brisbane"
+    },
+    {
+     "time": "15:30",
+     "name": "Kangaroo Point Cliffs",
+     "category": "nature",
+     "emoji": "🧗",
+     "area": "Kangaroo Point",
+     "duration": "1 h",
+     "note": "River and skyline views. The best light is late afternoon.",
+     "cost": 0,
+     "mapQuery": "Kangaroo Point Cliffs Park"
+    },
+    {
+     "time": "17:30",
+     "name": "CityCat to Northshore",
+     "category": "transport",
+     "emoji": "⛴️",
+     "duration": "40 min",
+     "note": "The ferry doubles as a river cruise. Sit outside at the back."
+    },
+    {
+     "time": "18:15",
+     "name": "Eat Street Northshore",
+     "category": "food",
+     "emoji": "🌮",
+     "area": "Hamilton",
+     "duration": "2 h",
+     "note": "Shipping-container night market with street food and live music. There's a small entry fee; check this weekend's opening times before you go.",
+     "cost": 30,
+     "costNote": "est. incl. entry",
+     "mapQuery": "Eat Street Northshore, Hamilton"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Lookout and a riverside lunch",
+   "backup": "If the lookout is clouded in, spend the morning at the City Botanic Gardens and the covered walkway along the river instead.",
+   "items": [
+    {
+     "time": "08:00",
+     "name": "Check out, store bags",
+     "category": "stay",
+     "area": "South Brisbane",
+     "note": "Most hotels will hold luggage until the afternoon."
+    },
+    {
+     "time": "08:30",
+     "name": "Mt Coot-tha Lookout",
+     "category": "nature",
+     "emoji": "🌄",
+     "area": "Mount Coot-tha",
+     "duration": "1.5 h",
+     "note": "The best panorama of the city. Go early before the heat; the botanic gardens at the bottom of the hill are free too.",
+     "cost": 0,
+     "mapQuery": "Mt Coot-tha Summit Lookout"
+    },
+    {
+     "time": "11:30",
+     "name": "Howard Smith Wharves",
+     "category": "food",
+     "emoji": "🍻",
+     "area": "Brisbane City",
+     "duration": "1.5 h",
+     "note": "Long riverside lunch right under the Story Bridge. Book ahead on a Sunday.",
+     "cost": 45,
+     "costNote": "est.",
+     "mapQuery": "Howard Smith Wharves, Brisbane"
+    },
+    {
+     "time": "14:00",
+     "name": "Collect bags, head home",
+     "category": "transport",
+     "note": "Airtrain to the airport runs from Central and Roma Street."
+    }
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "chip": "Transport",
+   "text": "Use a go card or tap on with a contactless bank card on buses, trains and CityCats instead of paying for rideshare between stops."
+  },
+  {
+   "chip": "Weather",
+   "text": "December afternoons often bring storms. Do outdoor things before lunch and keep the indoor backup for each day in mind."
+  },
+  {
+   "chip": "Timing",
+   "text": "Lone Pine and the Mt Coot-tha lookout are both quieter before 10am, and cooler too."
+  },
+  {
+   "chip": "Budget",
+   "text": "QAGOMA, the Queensland Museum, Streets Beach and the lookout are all free, which leaves room in the budget for the night market and Sunday lunch."
+  },
+  {
+   "chip": "Local",
+   "text": "Ride the CityCat end to end at least once. It's the cheapest river cruise in town."
+  }
+ ],
+ "packing": [
+  "Swimmers and a quick-dry towel",
+  "Reef-safe sunscreen and a hat",
+  "Light rain jacket or umbrella",
+  "Refillable water bottle",
+  "Comfortable walking shoes",
+  "Contactless card or go card",
+  "Phone charger and power bank"
+ ],
+ "start": "2026-12-18",
+ "end": "2026-12-20"
+}</script>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const CATEGORIES = {
+            stay:       { label: 'Stay',       emoji: '🏨', color: '#6366f1' },
+            transport:  { label: 'Transport',  emoji: '🚌', color: '#0ea5e9' },
+            food:       { label: 'Food',       emoji: '🍜', color: '#f97316' },
+            activities: { label: 'Activities', emoji: '🎟️', color: '#14b8a6' },
+            shopping:   { label: 'Shopping',   emoji: '🛍️', color: '#ec4899' },
+            other:      { label: 'Other',      emoji: '📦', color: '#94a3b8' }
+        };
+        const ITEM_EMOJI = { food: '🍽️', cafe: '☕', sight: '🏛️', nature: '🌿', shopping: '🛍️', transport: '🚌', stay: '🏨', activity: '🎟️' };
+
+        const $ = (s) => document.querySelector(s);
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        let trip;
+        try {
+            trip = JSON.parse($('#trip-data').textContent);
+        } catch (e) {
+            $('#view').innerHTML = '<div class="empty"><h2>No trip yet</h2><p class="muted">This is the JourneyMate template. Run <code>render.py trip.json</code> to fill it in.</p></div>';
+            document.querySelector('.nav').hidden = true;
+            return;
+        }
+
+        const days = trip.days || [];
+        const currency = trip.currency || 'AUD';
+
+        // ---- Dates and money ----
+        const parseDate = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+        const isoToday = () => { const n = new Date(); return [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-'); };
+        const fmtDay = (s, opts) => parseDate(s).toLocaleDateString('en-AU', opts);
+        const makeFmt = (digits) => {
+            try { return new Intl.NumberFormat('en-AU', { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }); }
+            catch (e) { return { format: (n) => currency + ' ' + n.toFixed(digits) }; }
+        };
+        const wholeFmt = makeFmt(0), centsFmt = makeFmt(2);
+        // Whole amounts without cents ($60), others with cents ($62.50)
+        const money = (n) => { n = Number(n) || 0; return (Number.isInteger(n) ? wholeFmt : centsFmt).format(n); };
+
+        // ---- Progress saved on this device, one key per trip ----
+        const KEY = 'journeymate:' + (trip.id || trip.title + ':' + trip.start);
+        const blank = () => ({ done: {}, packed: {}, expenses: [], tab: 'plan', day: null });
+        let state;
+        try { state = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { state = blank(); }
+        const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: keep in memory */ } };
+
+        if (state.day == null || state.day >= days.length) {
+            const t = days.findIndex((d) => d.date === isoToday());
+            state.day = t >= 0 ? t : 0;
+        }
+
+        // ---- Derived numbers ----
+        const allItems = () => days.flatMap((d, di) => (d.items || []).map((it, ii) => ({ it, key: di + '-' + ii })));
+        const plannedCost = () => allItems().reduce((s, x) => s + (Number(x.it.cost) || 0), 0);
+        const budgetTotal = () => (Number(trip.budgetPerDay) || 0) * Math.max(days.length, 1);
+        const spent = () => state.expenses.reduce((s, e) => s + e.amount, 0);
+        const mapUrl = (it) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.mapQuery || [it.name, it.area, trip.city].filter(Boolean).join(', '));
+
+        // ---- Header ----
+        function renderHero() {
+            const nights = Math.max(days.length - 1, 0);
+            const range = trip.start === trip.end || !trip.end
+                ? fmtDay(trip.start, { day: 'numeric', month: 'short', year: 'numeric' })
+                : fmtDay(trip.start, { day: 'numeric', month: 'short' }) + ' – ' + fmtDay(trip.end, { day: 'numeric', month: 'short', year: 'numeric' });
+            const bits = [range, days.length + (days.length === 1 ? ' day' : ' days') + (nights ? ' · ' + nights + (nights === 1 ? ' night' : ' nights') : '')];
+            if (trip.travellers) bits.push(trip.travellers + (trip.travellers === 1 ? ' traveller' : ' travellers'));
+            $('#hero').innerHTML = `
+                <div class="hero-thumb" aria-hidden="true">${esc(trip.emoji || '🧳')}</div>
+                <div><h1>${esc(trip.title)}</h1><p>${esc(bits.join(' · '))}</p></div>`;
+        }
+
+        // ---- Plan ----
+        function renderPlan() {
+            const d = days[state.day] || { items: [] };
+            const items = d.items || [];
+            const doneCount = items.filter((_, i) => state.done[state.day + '-' + i]).length;
+            const today = isoToday();
+            return `
+                ${trip.summary && state.day === 0 ? `<div class="card" style="margin-top:4px"><p class="summary">${esc(trip.summary)}</p></div>` : ''}
+                <div class="days" role="group" aria-label="Days" style="margin-top:12px">
+                    ${days.map((x, i) => `
+                        <button class="day-chip ${x.date === today ? 'today' : ''}" data-day="${i}" aria-pressed="${i === state.day}">
+                            <b>Day ${i + 1}</b><small>${esc(fmtDay(x.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</small>
+                        </button>`).join('')}
+                </div>
+                <div class="section-title"><h2>${esc(d.title || 'Day ' + (state.day + 1))}</h2><span>${doneCount}/${items.length} done</span></div>
+                <div class="bar" style="margin-bottom:12px"><i style="width:${items.length ? (doneCount / items.length) * 100 : 0}%"></i></div>
+                <ul class="items">
+                    ${items.map((it, i) => {
+                        const key = state.day + '-' + i;
+                        const done = !!state.done[key];
+                        const meta = [it.area, it.duration].filter(Boolean).join(' · ');
+                        return `
+                        <li class="item ${done ? 'done' : ''}">
+                            <div class="item-time">${esc(it.time || '')}</div>
+                            <div class="item-body">
+                                <div class="item-name">${esc(it.emoji || ITEM_EMOJI[it.category] || '📍')} ${esc(it.name)}</div>
+                                ${meta ? `<div class="item-meta">${esc(meta)}</div>` : ''}
+                                ${it.note ? `<div class="item-note">${esc(it.note)}</div>` : ''}
+                                <div class="item-links">
+                                    ${it.category !== 'transport' && it.category !== 'stay' ? `<a class="pill" href="${esc(mapUrl(it))}" target="_blank" rel="noopener">📍 Map</a>` : ''}
+                                    ${it.cost ? `<span class="pill cost">${esc(money(it.cost))}${it.costNote ? ' ' + esc(it.costNote) : ''}</span>` : (it.cost === 0 ? '<span class="pill cost">Free</span>' : '')}
+                                </div>
+                            </div>
+                            <input type="checkbox" class="check" data-done="${key}" ${done ? 'checked' : ''} aria-label="Mark ${esc(it.name)} done" />
+                        </li>`;
+                    }).join('')}
+                </ul>
+                ${d.backup ? `<div class="backup"><span aria-hidden="true">☔</span><div><b>Rain plan</b>${esc(d.backup)}</div></div>` : ''}`;
+        }
+
+        // ---- Budget ----
+        function renderBudget() {
+            const total = budgetTotal();
+            const used = spent();
+            const left = total - used;
+            const byCat = {};
+            state.expenses.forEach((e) => { byCat[e.category] = (byCat[e.category] || 0) + e.amount; });
+            return `
+                <div class="section-title"><h2>Budget</h2><span>${esc(money(trip.budgetPerDay || 0))}/day per person</span></div>
+                <div class="card">
+                    <div class="stats">
+                        <div class="stat"><small>Budget</small><b>${esc(money(total))}</b></div>
+                        <div class="stat"><small>Planned</small><b>${esc(money(plannedCost()))}</b></div>
+                        <div class="stat"><small>${left < 0 ? 'Over by' : 'Left'}</small><b style="color:${left < 0 ? '#b91c1c' : 'inherit'}">${esc(money(Math.abs(left)))}</b></div>
+                    </div>
+                    <div class="bar ${left < 0 ? 'over' : ''}"><i style="width:${total ? Math.min(used / total, 1) * 100 : 0}%"></i></div>
+                    <p class="muted" style="font-size:12px;margin:8px 0 0">Spent ${esc(money(used))}. All amounts are per person: log your own share. "Planned" adds up the ticket and food costs in the itinerary.</p>
+                    ${used ? `<div class="cats">${Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([c, amt]) => {
+                        const cat = CATEGORIES[c] || CATEGORIES.other;
+                        return `<div class="cat-row"><span>${cat.emoji}</span><span>${cat.label}</span><b>${esc(money(amt))}</b>
+                            <div class="bar"><i style="width:${(amt / used) * 100}%;background:${cat.color}"></i></div></div>`;
+                    }).join('')}</div>` : ''}
+                </div>
+
+                <div class="section-title"><h2>Add an expense</h2></div>
+                <form class="card form" id="expenseForm">
+                    <input class="input" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Amount" required aria-label="Amount" />
+                    <select class="input" name="category" aria-label="Category">
+                        ${Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${k === 'food' ? 'selected' : ''}>${c.emoji} ${c.label}</option>`).join('')}
+                    </select>
+                    <input class="input wide" name="note" placeholder="Note (optional)" maxlength="80" aria-label="Note" />
+                    <button class="btn wide" type="submit">Add</button>
+                </form>
+
+                ${state.expenses.length ? `
+                <div class="section-title"><h2>Spending</h2><span>${state.expenses.length}</span></div>
+                <ul class="list">
+                    ${state.expenses.slice().reverse().map((e) => {
+                        const cat = CATEGORIES[e.category] || CATEGORIES.other;
+                        return `<li class="row"><span>${cat.emoji}</span><span>${esc(e.note || cat.label)}<small>${esc(fmtDay(e.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</small></span>
+                            <b>${esc(money(e.amount))}</b><button class="x" data-del="${esc(e.id)}" aria-label="Delete">×</button></li>`;
+                    }).join('')}
+                </ul>` : ''}`;
+        }
+
+        // ---- Tips ----
+        function renderTips() {
+            const tips = trip.tips || [];
+            return `
+                <div class="section-title"><h2>Local tips</h2><span>${tips.length}</span></div>
+                ${tips.length ? `<div class="list">${tips.map((t) => `
+                    <div class="card tip"><span class="chip">${esc(t.chip || 'Tip')}</span><p>${esc(t.text)}</p></div>`).join('')}</div>`
+                : '<p class="muted">No tips for this trip.</p>'}`;
+        }
+
+        // ---- Packing ----
+        function renderPack() {
+            const list = trip.packing || [];
+            const packed = list.filter((_, i) => state.packed[i]).length;
+            return `
+                <div class="section-title"><h2>Packing list</h2><span>${packed}/${list.length} packed</span></div>
+                <div class="bar" style="margin-bottom:12px"><i style="width:${list.length ? (packed / list.length) * 100 : 0}%"></i></div>
+                <div class="list">
+                    ${list.map((p, i) => `<label class="pack"><input type="checkbox" class="check" data-pack="${i}" ${state.packed[i] ? 'checked' : ''} /><span>${esc(p)}</span></label>`).join('')}
+                </div>
+                <div class="foot">
+                    <p>Your ticks and expenses are saved on this device only.</p>
+                    <button class="btn ghost" id="resetBtn">Reset my progress</button>
+                    <p>Made with the <a href="https://github.com/stevensu04/journeymate" target="_blank" rel="noopener">JourneyMate</a> skill</p>
+                </div>`;
+        }
+
+        const VIEWS = { plan: renderPlan, budget: renderBudget, tips: renderTips, pack: renderPack };
+
+        function render() {
+            if (!VIEWS[state.tab]) state.tab = 'plan';
+            document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
+            $('#view').innerHTML = VIEWS[state.tab]();
+            const active = document.querySelector('.day-chip[aria-pressed="true"]');
+            if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+
+        // ---- Events (delegated, so re-rendering keeps them working) ----
+        document.querySelector('.nav').addEventListener('click', (e) => {
+            const b = e.target.closest('[data-tab]');
+            if (!b) return;
+            state.tab = b.dataset.tab;
+            save(); render();
+            $('#view').scrollTop = 0;
+        });
+
+        $('#view').addEventListener('click', (e) => {
+            const day = e.target.closest('[data-day]');
+            if (day) { state.day = Number(day.dataset.day); save(); render(); return; }
+            const del = e.target.closest('[data-del]');
+            if (del) { state.expenses = state.expenses.filter((x) => x.id !== del.dataset.del); save(); render(); return; }
+            if (e.target.id === 'resetBtn' && confirm('Clear your ticks and expenses for this trip?')) {
+                const tab = state.tab;
+                state = blank(); state.tab = tab; state.day = 0;
+                save(); render();
+            }
+        });
+
+        $('#view').addEventListener('change', (e) => {
+            const t = e.target;
+            if (t.dataset.done) { state.done[t.dataset.done] = t.checked; save(); render(); }
+            else if (t.dataset.pack) { state.packed[t.dataset.pack] = t.checked; save(); render(); }
+        });
+
+        $('#view').addEventListener('submit', (e) => {
+            if (e.target.id !== 'expenseForm') return;
+            e.preventDefault();
+            const f = new FormData(e.target);
+            const amount = Math.round(parseFloat(f.get('amount')) * 100) / 100;
+            if (!(amount > 0)) return;
+            state.expenses.push({ id: Date.now().toString(36), amount, category: f.get('category'), note: String(f.get('note') || '').trim(), date: isoToday() });
+            save(); render();
+        });
+
+        // Emoji favicon from the trip
+        const icon = document.createElement('link');
+        icon.rel = 'icon';
+        icon.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">' + esc(trip.emoji || '🧳') + '</text></svg>');
+        document.head.appendChild(icon);
+
+        renderHero();
+        render();
+    })();
+    </script>
+</body>
+</html>
