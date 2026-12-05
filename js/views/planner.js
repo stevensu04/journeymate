@@ -1,4 +1,4 @@
-import { $, $$, esc, fmt, today, addDays, prettyDate, nights, uid, capitalize, money, legal } from '../utils.js';
+import { $, $$, esc, fmt, today, addDays, prettyDate, prettyRange, untilText, plural, nights, uid, money, legal } from '../utils.js';
 import * as store from '../store.js';
 import { PLACE_CATEGORIES, placeById, placesForCity } from '../data/places.js';
 import { toast } from '../ui/toast.js';
@@ -12,9 +12,8 @@ function stopRow(p, { removable, reviewable }) {
     const review = store.getReview('place', p.id);
     return `
         <li class="stop" data-stop="${esc(p.id)}">
-            <span class="stop-emoji" aria-hidden="true">${esc(p.emoji)}</span>
             <span class="stop-text"><b>${esc(p.name)}</b><small>${cat.label} · ${esc(p.area)}</small></span>
-            ${reviewable ? (review ? stars(review.rating, { size: 'sm' }) : `<button class="chip-btn" data-review-stop>✍️ Review</button>`) : ''}
+            ${reviewable ? (review ? stars(review.rating, { size: 'sm' }) : `<button class="chip-btn" data-review-stop>Review</button>`) : ''}
             ${removable ? `<button class="stop-x" data-remove-stop aria-label="Remove ${esc(p.name)}">×</button>` : ''}
         </li>
     `;
@@ -27,9 +26,8 @@ function openAddStopsSheet(trip) {
         const has = trip.stops.includes(p.id);
         return `
             <button class="pick-row" data-add="${esc(p.id)}" ${has ? 'disabled' : ''}>
-                <span class="pick-emoji">${esc(p.emoji)}</span>
                 <span class="pick-text"><b>${esc(p.name)}</b><small>${esc(p.area)}, ${esc(p.city)}</small></span>
-                <span class="pick-state">${has ? '✓' : '＋'}</span>
+                <span class="pick-state">${has ? 'Added' : 'Add'}</span>
             </button>`;
     };
     openSheet({
@@ -45,7 +43,7 @@ function openAddStopsSheet(trip) {
                 if (!b || b.disabled) return;
                 store.addStop(trip.id, b.dataset.add);
                 b.disabled = true;
-                b.querySelector('.pick-state').textContent = '✓';
+                b.querySelector('.pick-state').textContent = 'Added';
                 render();
             });
         }
@@ -73,35 +71,34 @@ export function planner(params) {
     const spent = isNew ? 0 : store.tripSpent(t.id);
     const budget = store.tripBudget(t);
     const stopPlaces = t.stops.map(placeById).filter(Boolean);
-    const subtitle = isNew
-        ? (tpl ? `From template · ${tpl.name}` : 'Where are you heading?')
-        : status === 'canceled' ? 'Canceled' : `${nights(t.start, t.end)} night(s) · ${capitalize(status)}`;
+    const kicker = isNew
+        ? (tpl ? `New trip · from ${tpl.name}` : 'New trip')
+        : status === 'upcoming' ? `Upcoming · ${untilText(t.start, t.end).toLowerCase()}`
+        : status === 'completed' ? 'Completed' : 'Canceled';
+    const subtitle = isNew && !tpl ? '' : `${prettyRange(t.start, t.end)} · ${plural(nights(t.start, t.end), 'night')}`;
+    const pct = budget ? Math.min(100, Math.round((spent / budget) * 100)) : 0;
 
     return {
         html: `
             <section class="center">
-                <div class="detail-hero">
-                    <button class="back" id="backFromPlanner" aria-label="Back">←</button>
-                    <div class="hero-emoji" aria-hidden="true">${esc(t.emoji)}</div>
-                    <h1 class="title">${isNew ? (tpl ? esc(t.city) : 'New trip') : esc(t.city)}</h1>
-                    <p class="subtitle">${esc(subtitle)}</p>
-                </div>
+                <header class="detail-hero">
+                    <div class="hero-bar">
+                        <button class="back" id="backFromPlanner">← Trips</button>
+                        ${isNew ? '' : '<button class="hero-link" id="shareTripBtn">Share</button>'}
+                    </div>
+                    <p class="kicker">${esc(kicker)}</p>
+                    <h1 class="title">${isNew && !tpl ? 'Where are you <em>heading?</em>' : esc(t.city)}</h1>
+                    ${subtitle ? `<p class="subtitle">${esc(subtitle)}</p>` : ''}
+                </header>
 
                 <div class="detail-card">
                     ${isNew ? '' : `
-                    <div class="chips">
-                        <span class="chip">📅 ${prettyDate(t.start)} → ${prettyDate(t.end)}</span>
-                        <span class="chip">💸 ${money(t.budget)}/day</span>
-                        <a class="chip link-chip ${spent > budget ? 'over' : ''}" href="#/wallet?tab=expenses&trip=${esc(t.id)}">💳 ${money(spent)} / ${money(budget)} spent</a>
+                    <div class="facts">
+                        <div><b>${money(t.budget)}</b><span>Per day</span></div>
+                        <div><b>${money(budget)}</b><span>Budget</span></div>
+                        <a class="${spent > budget ? 'over' : 'accent'}" href="#/wallet?tab=expenses&trip=${esc(t.id)}" aria-label="Spent ${money(spent)}, open expenses"><b>${money(spent)}</b><span>Spent →</span></a>
                     </div>
-
-                    <div class="actions-row">
-                        <button class="btn sm outline" id="openMapFromPlanner">📍 Map</button>
-                        <button class="btn sm outline" id="shareTripBtn">Share</button>
-                        <button class="btn sm outline" id="templateBtn">Save as template</button>
-                        ${status === 'completed' ? `<button class="btn sm outline" id="rateTripBtn">${store.getReview('trip', t.id) ? '✏️ Edit review' : '★ Rate trip'}</button>` : ''}
-                        ${status === 'completed' ? '' : `<button class="btn sm outline" id="cancelTripBtn">${t.canceled ? 'Restore trip' : 'Cancel trip'}</button>`}
-                    </div>`}
+                    <div class="meter ${spent > budget ? 'over' : ''}"><span style="width:${pct}%"></span></div>`}
 
                     <div class="accordion" id="plannerAcc">
                         ${isNew ? '' : `
@@ -114,7 +111,7 @@ export function planner(params) {
                                 ${stopPlaces.length
                                     ? `<ul class="stops">${stopPlaces.map(p => stopRow(p, { removable: status !== 'completed', reviewable: status === 'completed' })).join('')}</ul>`
                                     : '<p class="muted small">No stops yet. Add places you want to visit.</p>'}
-                                ${status === 'upcoming' ? '<button class="btn sm outline" id="addStopsBtn">＋ Add stops</button>' : ''}
+                                ${status === 'upcoming' ? '<button class="text-btn" id="addStopsBtn">+ Add stops</button>' : ''}
                             </div>
                         </div>
 
@@ -166,6 +163,13 @@ export function planner(params) {
                             </div>
                         </div>
                     </div>
+                    ${isNew ? '' : `
+                    <div class="actions-row">
+                        <button class="btn" id="openMapFromPlanner">Open map</button>
+                        <button class="btn outline" id="templateBtn">Save as template</button>
+                        ${status === 'completed' ? `<button class="btn outline" id="rateTripBtn">${store.getReview('trip', t.id) ? 'Edit review' : 'Rate trip'}</button>` : ''}
+                    </div>
+                    ${status === 'completed' ? '' : `<p class="quiet-row"><button class="text-btn quiet" id="cancelTripBtn">${t.canceled ? 'Restore trip' : 'Cancel trip'}</button></p>`}`}
                 </div>
                 ${legal()}
             </section>

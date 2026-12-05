@@ -11,8 +11,8 @@ export function badgeGrid() {
                 const got = s.achievements.find(x => x.id === a.id);
                 return `
                     <button class="badge-item ${got ? 'on' : ''}" data-badge="${a.id}" aria-label="${esc(a.name)}${got ? ' (unlocked)' : ' (locked)'}">
-                        <span class="badge-emoji" aria-hidden="true">${a.emoji}</span>
                         <span class="badge-name">${esc(a.name)}</span>
+                        <span class="badge-state">${got ? 'Earned' : 'Locked'}</span>
                     </button>`;
             }).join('')}
         </div>
@@ -33,8 +33,7 @@ export function wireBadges(root) {
             title: a.name,
             body: `
                 <div class="badge-detail ${got ? 'on' : ''}">
-                    <div class="badge-big" aria-hidden="true">${a.emoji}</div>
-                    <p class="sheet-text">${esc(a.desc)} · Reward 🪙${a.reward}</p>
+                    <p class="sheet-text">${esc(a.desc)}. Reward: ${a.reward} token${a.reward === 1 ? '' : 's'}.</p>
                     ${got
                         ? `<p class="badge-status">Unlocked on ${prettyDate(dayOf(got.at))}</p>`
                         : `<div class="progress"><span style="width:${pct}%"></span></div>

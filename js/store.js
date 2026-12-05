@@ -227,7 +227,7 @@ function earn(amount, reason, kind, ref) {
     if (ref && hasLedger(kind, ref)) return false;
     load().ledger.push(entry(amount, reason, kind, ref));
     write();
-    notify(`🪙 +${amount} · ${reason}`);
+    notify(`+${amount} token${amount === 1 ? '' : 's'} · ${reason}`);
     return true;
 }
 
@@ -351,7 +351,7 @@ export function evaluate() {
         if (have < need) return;
         s.achievements.push({ id: a.id, at: new Date().toISOString() });
         write();
-        notify(`🏆 Achievement unlocked · ${a.name}`);
+        notify(`Achievement unlocked · ${a.name}`);
         earn(a.reward, `Achievement · ${a.name}`, 'achievement', a.id);
     });
 }

@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="JourneyMate — plan less, experience more. A mobile trip planner prototype with AI travel suggestions." />
-    <meta name="theme-color" content="#ff8a2a" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c2430" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="JourneyMate" />
     <meta property="og:title" content="JourneyMate" />
@@ -24,37 +26,21 @@
 
         <nav class="bottom-nav" id="bottomNav" aria-label="Main" hidden>
             <div class="bottom-nav__inner">
-                <button class="tab" data-route="#/home" data-match="#/home">
-                    <span class="icon" aria-hidden="true">🧳</span>
-                    <span class="label">MyJourney</span>
-                </button>
-                <button class="tab" data-route="#/dates" data-match="#/dates #/planner">
-                    <span class="icon" aria-hidden="true">🗺️</span>
-                    <span class="label">Planner</span>
-                </button>
-
-                <!-- 中間浮動新增按鈕 -->
-                <button class="fab" id="fabNewPlan" aria-label="New trip">＋</button>
-
-                <button class="tab" data-route="#/map" data-match="#/map">
-                    <span class="icon" aria-hidden="true">📍</span>
-                    <span class="label">Map</span>
-                </button>
-                <button class="tab" data-route="#/profile" data-match="#/profile #/saved #/reviews #/wallet">
-                    <span class="icon" aria-hidden="true">👤</span>
-                    <span class="label">Profile</span>
-                </button>
+                <button class="tab" data-route="#/home" data-match="#/home">Trips</button>
+                <button class="tab" data-route="#/dates" data-match="#/dates #/planner">Planner</button>
+                <button class="tab" data-route="#/map" data-match="#/map">Map</button>
+                <button class="tab" data-route="#/profile" data-match="#/profile #/saved #/reviews #/wallet">Profile</button>
             </div>
         </nav>
 
         <!-- AI assistant -->
-        <button class="ai-fab" id="aiFab" aria-label="AI suggestions" aria-expanded="false" aria-controls="aiPanel" hidden>
-            🤖<span class="dot" aria-hidden="true"></span>
+        <button class="ai-fab" id="aiFab" aria-label="Ask for a suggestion" aria-expanded="false" aria-controls="aiPanel" hidden>
+            Ask <small data-token-balance>0</small>
         </button>
-        <section class="ai-panel" id="aiPanel" aria-label="AI suggestion" hidden>
+        <section class="ai-panel" id="aiPanel" aria-label="Suggestion" hidden>
             <div class="ai-head">
-                <div class="ai-title">AI suggestion</div>
-                <a class="ai-wallet" href="#/wallet" title="Open wallet">🪙 <b data-token-balance>0</b></a>
+                <div class="ai-title">Suggestion</div>
+                <a class="ai-wallet" href="#/wallet" title="Open wallet"><span data-token-balance>0</span> tokens</a>
                 <button class="ai-close" id="aiClose" aria-label="Close">✕</button>
             </div>
             <div id="aiSuggestions"></div>
