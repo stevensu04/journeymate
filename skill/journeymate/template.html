@@ -3,148 +3,201 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ff8a2a" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1c2430" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <title>__TRIP_TITLE__ · JourneyMate</title>
     <style>
-        /* JourneyMate itinerary page: one self-contained file, works offline. */
+        /* JourneyMate itinerary page: one self-contained file, works offline.
+           Editorial look: warm paper, dark ink, one terracotta accent, hairlines instead of cards.
+           Fonts are system stacks only, so nothing is downloaded. */
         :root {
-            --bg: #f8fafc;
-            --surface: #ffffff;
-            --primary: #ff8a2a;
-            --primary-600: #f77a10;
-            --teal: #0aa3a0;
-            --text: #0f172a;
-            --muted: #576275;
-            --line: #e2e8f0;
-            --ring: rgba(255, 138, 42, 0.3);
-            --radius: 16px;
-            --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+            --paper: oklch(97% 0.012 80);
+            --paper-warm: oklch(94% 0.018 75);
+            --desk: oklch(90% 0.012 80);
+            --ink: oklch(22% 0.025 250);
+            --ink-soft: oklch(38% 0.02 245);
+            --ink-faint: oklch(56% 0.018 240);
+            --rule: oklch(86% 0.015 75);
+            --accent: oklch(52% 0.14 42);
+            --danger: oklch(48% 0.17 25);
+            --on-ink: oklch(97% 0.012 80);
+            --hero-bg: oklch(24% 0.03 250);
+            --hero-ink: oklch(97% 0.012 80);
+            --hero-soft: oklch(84% 0.015 80);
+            --hero-accent: oklch(84% 0.08 60);
+            --ring: oklch(52% 0.14 42 / .35);
+
+            --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+
             --container: 420px;
-            --pad: 16px;
+            --pad: 20px;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: oklch(19% 0.02 250);
+                --paper-warm: oklch(24% 0.022 250);
+                --desk: oklch(14% 0.015 250);
+                --ink: oklch(94% 0.015 80);
+                --ink-soft: oklch(81% 0.015 80);
+                --ink-faint: oklch(64% 0.015 245);
+                --rule: oklch(32% 0.02 250);
+                --accent: oklch(75% 0.12 52);
+                --danger: oklch(72% 0.15 25);
+                --on-ink: oklch(19% 0.02 250);
+                --hero-bg: oklch(25% 0.025 250);
+                --hero-ink: oklch(95% 0.015 80);
+                --hero-soft: oklch(78% 0.015 80);
+                --hero-accent: oklch(78% 0.11 55);
+                --ring: oklch(75% 0.12 52 / .4);
+            }
         }
         * { box-sizing: border-box; }
         html, body { height: 100%; }
         body {
             margin: 0;
-            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-            color: var(--text);
-            background: radial-gradient(1200px 800px at 20% -10%, #fff1e7 0%, transparent 50%), var(--bg);
+            font-family: var(--sans);
+            color: var(--ink);
+            background: var(--desk);
             -webkit-tap-highlight-color: transparent;
         }
         button, input, select { font: inherit; color: inherit; }
         button { cursor: pointer; }
-        :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+        :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
         [hidden] { display: none !important; }
 
         /* Phone frame on desktop, full screen on a phone */
         .shell {
             position: relative;
             max-width: var(--container);
-            height: min(100dvh, 820px);
-            margin: max(8px, calc((100dvh - 820px) / 2)) auto 8px;
-            background: var(--bg);
-            border: 1px solid #e6e9ef;
+            height: min(100dvh, 840px);
+            margin: max(8px, calc((100dvh - 840px) / 2)) auto 8px;
+            background: var(--paper);
+            border: 1px solid var(--rule);
             border-radius: 28px;
-            box-shadow: 0 24px 60px rgba(2, 6, 23, .15);
             overflow: hidden;
             display: grid;
             grid-template-rows: auto 1fr auto;
         }
         @media (max-width: 500px) {
-            .shell { max-width: none; height: 100dvh; margin: 0; border: 0; border-radius: 0; box-shadow: none; padding-top: env(safe-area-inset-top); }
+            .shell { max-width: none; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
         }
 
-        /* Header */
-        .hero { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 16px var(--pad) 12px; }
-        .hero-thumb { width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center; font-size: 32px; background: linear-gradient(150deg, #dbeafe, #fef3c7); }
-        .hero h1 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
-        .hero p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+        /* Type */
+        .kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0; }
+        .meta { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; color: var(--ink-faint); }
+        .muted { color: var(--ink-faint); }
 
-        .main { overflow: auto; overscroll-behavior: contain; padding: 0 var(--pad) 24px; }
-        .section-title { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 10px; }
-        .section-title h2 { margin: 0; font-size: 17px; font-weight: 800; }
-        .section-title span { color: var(--muted); font-size: 13px; }
-        .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
-        .muted { color: var(--muted); }
-        .summary { margin: 0; font-size: 14px; line-height: 1.5; color: #334155; }
+        /* Header: ink panel, set like a magazine opener */
+        .hero { background: var(--hero-bg); color: var(--hero-ink); padding: calc(18px + env(safe-area-inset-top)) var(--pad) 18px; }
+        .hero .kicker { color: var(--hero-accent); }
+        .hero h1 { margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.08; letter-spacing: -.005em; text-wrap: balance; }
+        .hero h1 em { font-style: italic; color: var(--hero-accent); }
+        .hero p { margin: 8px 0 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--hero-soft); }
 
-        /* Day chips */
-        .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
+        .main { overflow: auto; overscroll-behavior: contain; padding: 0 var(--pad) 28px; }
+        .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 22px 0 0; }
+        .section-title h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; }
+        .section-title span { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
+        .lead { margin: 18px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+
+        /* Week strip: the trip's days, with the day either side greyed out */
+        .days { display: flex; overflow-x: auto; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); border-bottom: 1px solid var(--rule); scrollbar-width: none; }
         .days::-webkit-scrollbar { display: none; }
-        .day-chip { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 8px 12px; text-align: left; display: grid; gap: 2px; min-width: 76px; }
-        .day-chip b { font-size: 13px; }
-        .day-chip small { font-size: 11px; color: var(--muted); }
-        .day-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
-        .day-chip[aria-pressed="true"] small { color: #fff3e8; }
-        .day-chip.today:not([aria-pressed="true"]) { border-color: var(--primary); }
+        .day { flex: 0 0 auto; min-width: 58px; appearance: none; background: none; border: 0; padding: 12px 0 10px; text-align: left; display: grid; gap: 2px; }
+        .day small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+        .day b { font-family: var(--serif); font-weight: 400; font-size: 23px; line-height: 1.1; color: var(--ink-faint); }
+        .day[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--accent); }
+        .day[aria-pressed="true"] small { color: var(--accent); }
+        .day[aria-pressed="true"] b { color: var(--ink); }
+        .day.today b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+        .day.out { opacity: .35; cursor: default; }
 
-        /* Progress bar */
-        .bar { height: 8px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
-        .bar > i { display: block; height: 100%; background: var(--teal); border-radius: inherit; transition: width .25s ease; }
-        .bar.over > i { background: #ef4444; }
+        /* Up next */
+        .upnext { margin-top: 18px; padding: 14px 16px 16px; background: var(--paper-warm); border-left: 2px solid var(--accent); }
+        .upnext-top { display: flex; justify-content: space-between; align-items: baseline; }
+        .upnext h3 { margin: 6px 0 2px; font-family: var(--serif); font-weight: 400; font-size: 23px; line-height: 1.15; }
+        .upnext-actions { display: flex; gap: 10px; margin-top: 12px; }
+        .upnext-actions > * { flex: 1; display: grid; place-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 2px; }
+        .upnext-actions .primary { background: var(--ink); color: var(--on-ink); }
+
+        /* Progress line */
+        .bar { height: 2px; background: var(--rule); overflow: hidden; }
+        .bar > i { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+        .bar.over > i { background: var(--danger); }
 
         /* Itinerary items */
-        .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-        .item { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: start; background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 12px; }
-        .item-time { font-size: 12px; font-weight: 800; color: var(--primary-600); padding-top: 3px; }
-        .item-body { min-width: 0; display: grid; gap: 3px; }
-        .item-name { font-weight: 700; font-size: 15px; }
-        .item-meta { font-size: 12px; color: var(--muted); }
-        .item-note { font-size: 13px; color: #334155; line-height: 1.45; }
-        .item-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-        .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #ecfeff; color: #075985; border: 1px solid #bae6fd; text-decoration: none; }
-        .pill.cost { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
-        .check { appearance: none; width: 26px; height: 26px; border-radius: 999px; border: 2px solid var(--line); background: #fff; display: grid; place-items: center; margin-top: 2px; }
-        .check:checked { background: var(--teal); border-color: var(--teal); }
-        .check:checked::after { content: "✓"; color: #fff; font-weight: 900; font-size: 14px; }
-        .item.done .item-name { text-decoration: line-through; color: var(--muted); }
-        .item.done { opacity: .75; }
+        .items { list-style: none; margin: 0; padding: 0; }
+        .item { display: grid; grid-template-columns: 48px 1fr 44px; gap: 0 8px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+        .item-time { font-family: var(--mono); font-size: 12px; padding-top: 4px; }
+        .item.next .item-time { color: var(--accent); }
+        .item-body { min-width: 0; display: grid; gap: 4px; }
+        .item-name { font-family: var(--serif); font-size: 19px; line-height: 1.2; }
+        .item-meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 0 8px; }
+        .item-meta > * + *::before { content: "·"; margin-right: 8px; color: var(--ink-faint); }
+        .item-meta .cost { color: var(--accent); }
+        .item-meta a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+        .item-note { font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+        .item.done .item-name { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--ink-faint); }
+        .item.done .item-note { color: var(--ink-faint); }
 
-        .backup { margin-top: 12px; display: grid; grid-template-columns: 28px 1fr; gap: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 14px; padding: 12px; font-size: 13px; line-height: 1.45; }
-        .backup b { display: block; margin-bottom: 2px; }
+        /* Square tick box with a 44px tap area */
+        .check { appearance: none; -webkit-appearance: none; position: relative; width: 44px; height: 44px; margin: -8px 0 0; background: none; border: 0; cursor: pointer; }
+        .check::before { content: ""; position: absolute; inset: 11px; border: 1.5px solid var(--ink-faint); border-radius: 3px; }
+        .check:checked::before { background: var(--ink); border-color: var(--ink); }
+        .check:checked::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--on-ink); font-size: 13px; font-weight: 700; }
+
+        .backup { margin-top: 18px; padding: 12px 16px; background: var(--paper-warm); border-left: 2px solid var(--ink-faint); font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+        .backup .kicker { color: var(--ink-soft); margin-bottom: 4px; }
 
         /* Budget */
-        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-        .stat { background: #f8fafc; border-radius: 12px; padding: 10px; }
-        .stat small { display: block; font-size: 11px; color: var(--muted); }
-        .stat b { font-size: 16px; }
-        .cats { display: grid; gap: 8px; margin-top: 12px; }
-        .cat-row { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
-        .cat-row .bar { grid-column: 2 / 4; height: 6px; }
-        .form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 14px 0 12px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+        .stat { padding: 12px 0 12px 12px; border-left: 1px solid var(--rule); }
+        .stat:first-child { border-left: 0; padding-left: 0; }
+        .stat small { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+        .stat b { display: block; margin-top: 4px; font-family: var(--serif); font-weight: 400; font-size: 22px; }
+        .stat b.over { color: var(--danger); }
+        .fine { font-size: 12.5px; line-height: 1.5; color: var(--ink-faint); margin: 10px 0 0; }
+        .cats { display: grid; gap: 12px; margin-top: 16px; }
+        .cat-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 14px; }
+        .cat-row b { font-family: var(--mono); font-size: 12px; font-weight: 500; }
+        .cat-row .bar { grid-column: 1 / -1; }
+        .cat-row .bar > i { background: var(--ink-soft); }
+        .form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
         .form .wide { grid-column: 1 / -1; }
-        .input { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; font-size: 16px; outline: none; }
-        .input:focus { border-color: var(--primary); box-shadow: 0 0 0 5px var(--ring); }
-        .btn { border: 0; border-radius: 14px; padding: 13px 16px; font-weight: 700; background: var(--primary); color: #fff; width: 100%; }
-        .btn:hover { background: var(--primary-600); }
-        .btn.ghost { background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; padding: 8px; }
-        .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-        .row { display: grid; grid-template-columns: 28px 1fr auto auto; gap: 8px; align-items: center; background: #f8fafc; border-radius: 12px; padding: 8px 10px; font-size: 14px; }
-        .row small { display: block; color: var(--muted); font-size: 12px; }
-        .x { border: 0; background: #e2e8f0; width: 26px; height: 26px; border-radius: 999px; }
+        .input { width: 100%; border: 1px solid var(--rule); border-radius: 2px; padding: 12px 14px; background: var(--paper); font-size: 16px; outline: none; }
+        .input:focus { border-color: var(--ink); }
+        .btn { border: 0; border-radius: 2px; min-height: 48px; padding: 13px 16px; font-weight: 600; background: var(--ink); color: var(--on-ink); width: 100%; }
+        .btn.ghost { background: transparent; color: var(--ink-faint); font-weight: 600; font-size: 13px; min-height: 44px; padding: 8px; text-decoration: underline; text-underline-offset: 3px; width: auto; }
+        .list { list-style: none; margin: 0; padding: 0; }
+        .row { display: grid; grid-template-columns: 1fr auto 44px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+        .row small { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); margin-top: 2px; }
+        .row b { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+        .x { border: 0; background: none; width: 44px; height: 44px; font-size: 20px; color: var(--ink-faint); }
 
         /* Tips */
-        .tip { display: grid; gap: 8px; }
-        .chip { justify-self: start; background: linear-gradient(135deg, #00b3c6, #007e95); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-        .tip p { margin: 0; font-size: 14px; line-height: 1.5; }
+        .tip { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+        .tip p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
 
         /* Packing */
-        .pack { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); font-size: 15px; }
-        .pack:has(.check:checked) span { text-decoration: line-through; color: var(--muted); }
+        .pack { display: grid; grid-template-columns: 1fr 44px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 16px; cursor: pointer; }
+        .pack .check { margin: 0; }
+        .pack:has(.check:checked) span { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--ink-faint); }
 
-        .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+        .foot { text-align: center; font-size: 12.5px; color: var(--ink-faint); margin-top: 28px; }
         .foot a { color: inherit; }
 
-        /* Bottom nav */
-        .nav { background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 30px rgba(17, 24, 39, .08); padding: 6px 10px max(env(safe-area-inset-bottom), 6px); display: grid; grid-template-columns: repeat(4, 1fr); }
-        .tab { appearance: none; background: transparent; border: 0; display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 12px; }
-        .tab .icon { font-size: 20px; line-height: 1; }
-        .tab .label { font-size: 12px; }
-        .tab[aria-selected="true"] { background: #f1f5f9; font-weight: 700; }
+        /* Bottom nav: words only, accent line on the current tab */
+        .nav { background: var(--paper); border-top: 1px solid var(--rule); padding: 0 8px max(env(safe-area-inset-bottom), 8px); display: grid; grid-template-columns: repeat(4, 1fr); }
+        .tab { appearance: none; position: relative; background: transparent; border: 0; padding: 15px 4px 10px; font-size: 13px; color: var(--ink-faint); }
+        .tab[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+        .tab[aria-selected="true"]::before { content: ""; position: absolute; top: -1px; left: 28%; right: 28%; height: 2px; background: var(--accent); }
 
         .empty { text-align: center; padding: 40px 20px; }
+        .empty h2 { font-family: var(--serif); font-weight: 400; }
     </style>
 </head>
 <body>
@@ -152,10 +205,10 @@
         <header class="hero" id="hero"></header>
         <main class="main" id="view" tabindex="-1"></main>
         <nav class="nav" role="tablist" aria-label="Sections">
-            <button class="tab" role="tab" data-tab="plan"><span class="icon" aria-hidden="true">🗓️</span><span class="label">Plan</span></button>
-            <button class="tab" role="tab" data-tab="budget"><span class="icon" aria-hidden="true">💰</span><span class="label">Budget</span></button>
-            <button class="tab" role="tab" data-tab="tips"><span class="icon" aria-hidden="true">💡</span><span class="label">Tips</span></button>
-            <button class="tab" role="tab" data-tab="pack"><span class="icon" aria-hidden="true">🎒</span><span class="label">Pack</span></button>
+            <button class="tab" role="tab" data-tab="plan">Plan</button>
+            <button class="tab" role="tab" data-tab="budget">Budget</button>
+            <button class="tab" role="tab" data-tab="tips">Tips</button>
+            <button class="tab" role="tab" data-tab="pack">Pack</button>
         </nav>
     </div>
 
@@ -167,14 +220,13 @@
         'use strict';
 
         const CATEGORIES = {
-            stay:       { label: 'Stay',       emoji: '🏨', color: '#6366f1' },
-            transport:  { label: 'Transport',  emoji: '🚌', color: '#0ea5e9' },
-            food:       { label: 'Food',       emoji: '🍜', color: '#f97316' },
-            activities: { label: 'Activities', emoji: '🎟️', color: '#14b8a6' },
-            shopping:   { label: 'Shopping',   emoji: '🛍️', color: '#ec4899' },
-            other:      { label: 'Other',      emoji: '📦', color: '#94a3b8' }
+            stay:       'Stay',
+            transport:  'Transport',
+            food:       'Food',
+            activities: 'Activities',
+            shopping:   'Shopping',
+            other:      'Other'
         };
-        const ITEM_EMOJI = { food: '🍽️', cafe: '☕', sight: '🏛️', nature: '🌿', shopping: '🛍️', transport: '🚌', stay: '🏨', activity: '🎟️' };
 
         const $ = (s) => document.querySelector(s);
         const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -183,7 +235,8 @@
         try {
             trip = JSON.parse($('#trip-data').textContent);
         } catch (e) {
-            $('#view').innerHTML = '<div class="empty"><h2>No trip yet</h2><p class="muted">This is the JourneyMate template. Run <code>render.py trip.json</code> to fill it in.</p></div>';
+            $('#hero').innerHTML = '<p class="kicker">JourneyMate</p><h1>No trip yet</h1>';
+            $('#view').innerHTML = '<div class="empty"><h2>This is the template</h2><p class="muted">Run <code>render.py trip.json</code> to fill it in.</p></div>';
             document.querySelector('.nav').hidden = true;
             return;
         }
@@ -191,10 +244,15 @@
         const days = trip.days || [];
         const currency = trip.currency || 'AUD';
 
-        // ---- Dates and money ----
+        // ---- Dates, times and money ----
         const parseDate = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
-        const isoToday = () => { const n = new Date(); return [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-'); };
+        const toIso = (n) => [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-');
+        const isoToday = () => toIso(new Date());
+        const shiftIso = (s, by) => { const d = parseDate(s); d.setDate(d.getDate() + by); return toIso(d); };
         const fmtDay = (s, opts) => parseDate(s).toLocaleDateString('en-AU', opts);
+        const toMinutes = (hhmm) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || '')); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+        const nowMinutes = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
+        const fmtWait = (mins) => mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h' + (mins % 60 ? ' ' + (mins % 60) + ' min' : '');
         const makeFmt = (digits) => {
             try { return new Intl.NumberFormat('en-AU', { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }); }
             catch (e) { return { format: (n) => currency + ' ' + n.toFixed(digits) }; }
@@ -203,6 +261,16 @@
         // Whole amounts without cents ($60), others with cents ($62.50)
         const money = (n) => { n = Number(n) || 0; return (Number.isInteger(n) ? wholeFmt : centsFmt).format(n); };
 
+        // Set the tail of a title in italics, the way the header is designed:
+        // "Koalas and a night market" -> "Koalas and <em>a night market</em>"
+        const styledTitle = (t) => {
+            t = String(t || '');
+            let cut = t.lastIndexOf(' and ');
+            if (cut > 0) cut += 5;
+            else { cut = t.lastIndexOf(', '); if (cut > 0) cut += 2; }
+            return cut > 0 && cut < t.length ? esc(t.slice(0, cut)) + '<em>' + esc(t.slice(cut)) + '</em>' : esc(t);
+        };
+
         // ---- Progress saved on this device, one key per trip ----
         const KEY = 'journeymate:' + (trip.id || trip.title + ':' + trip.start);
         const blank = () => ({ done: {}, packed: {}, expenses: [], tab: 'plan', day: null });
@@ -210,29 +278,51 @@
         try { state = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { state = blank(); }
         const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: keep in memory */ } };
 
-        if (state.day == null || state.day >= days.length) {
-            const t = days.findIndex((d) => d.date === isoToday());
-            state.day = t >= 0 ? t : 0;
-        }
+        // On a trip day, always open on today
+        const todayIndex = days.findIndex((d) => d.date === isoToday());
+        if (todayIndex >= 0) state.day = todayIndex;
+        else if (state.day == null || state.day >= days.length) state.day = 0;
 
         // ---- Derived numbers ----
         const allItems = () => days.flatMap((d, di) => (d.items || []).map((it, ii) => ({ it, key: di + '-' + ii })));
         const plannedCost = () => allItems().reduce((s, x) => s + (Number(x.it.cost) || 0), 0);
         const budgetTotal = () => (Number(trip.budgetPerDay) || 0) * Math.max(days.length, 1);
         const spent = () => state.expenses.reduce((s, e) => s + e.amount, 0);
+        const hasMap = (it) => it.category !== 'transport' && it.category !== 'stay';
         const mapUrl = (it) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.mapQuery || [it.name, it.area, trip.city].filter(Boolean).join(', '));
+        const costText = (it) => it.cost ? money(it.cost) + (it.costNote ? ' ' + it.costNote : '') : (it.cost === 0 ? 'Free' + (it.costNote ? ' ' + it.costNote : '') : '');
+
+        // The first unticked stop, only on the selected day when that day is today
+        function upNext() {
+            const d = days[state.day];
+            if (!d || d.date !== isoToday()) return null;
+            const items = d.items || [];
+            const i = items.findIndex((_, k) => !state.done[state.day + '-' + k]);
+            return i < 0 ? null : { it: items[i], key: state.day + '-' + i };
+        }
 
         // ---- Header ----
         function renderHero() {
             const nights = Math.max(days.length - 1, 0);
+            const people = trip.travellers ? trip.travellers + (trip.travellers === 1 ? ' traveller' : ' travellers') : '';
+            const d = days[state.day];
+            if (state.tab === 'plan' && d) {
+                const when = fmtDay(d.date, { weekday: 'short', day: 'numeric', month: 'short' });
+                const kicker = days.length > 1 ? 'Day ' + (state.day + 1) + ' of ' + days.length + ' · ' + when : when;
+                $('#hero').innerHTML = `
+                    <p class="kicker">${esc(kicker)}</p>
+                    <h1>${styledTitle(d.title || trip.title)}</h1>
+                    <p>${esc([trip.title, people].filter(Boolean).join(' · '))}</p>`;
+                return;
+            }
             const range = trip.start === trip.end || !trip.end
                 ? fmtDay(trip.start, { day: 'numeric', month: 'short', year: 'numeric' })
                 : fmtDay(trip.start, { day: 'numeric', month: 'short' }) + ' – ' + fmtDay(trip.end, { day: 'numeric', month: 'short', year: 'numeric' });
-            const bits = [range, days.length + (days.length === 1 ? ' day' : ' days') + (nights ? ' · ' + nights + (nights === 1 ? ' night' : ' nights') : '')];
-            if (trip.travellers) bits.push(trip.travellers + (trip.travellers === 1 ? ' traveller' : ' travellers'));
+            const length = days.length + (days.length === 1 ? ' day' : ' days') + (nights ? ' · ' + nights + (nights === 1 ? ' night' : ' nights') : '');
             $('#hero').innerHTML = `
-                <div class="hero-thumb" aria-hidden="true">${esc(trip.emoji || '🧳')}</div>
-                <div><h1>${esc(trip.title)}</h1><p>${esc(bits.join(' · '))}</p></div>`;
+                <p class="kicker">${esc(range)}</p>
+                <h1>${styledTitle(trip.title)}</h1>
+                <p>${esc([length, people].filter(Boolean).join(' · '))}</p>`;
         }
 
         // ---- Plan ----
@@ -241,38 +331,67 @@
             const items = d.items || [];
             const doneCount = items.filter((_, i) => state.done[state.day + '-' + i]).length;
             const today = isoToday();
+            const next = upNext();
+
+            const strip = days.length ? [
+                `<div class="day out" aria-hidden="true"><small>${esc(fmtDay(shiftIso(days[0].date, -1), { weekday: 'short' }))}</small><b>${esc(fmtDay(shiftIso(days[0].date, -1), { day: 'numeric' }))}</b></div>`,
+                ...days.map((x, i) => `
+                    <button class="day ${x.date === today ? 'today' : ''}" data-day="${i}" aria-pressed="${i === state.day}" aria-label="Day ${i + 1}, ${esc(fmtDay(x.date, { weekday: 'long', day: 'numeric', month: 'long' }))}">
+                        <small>${esc(fmtDay(x.date, { weekday: 'short' }))}</small><b>${esc(fmtDay(x.date, { day: 'numeric' }))}</b>
+                    </button>`),
+                `<div class="day out" aria-hidden="true"><small>${esc(fmtDay(shiftIso(days[days.length - 1].date, 1), { weekday: 'short' }))}</small><b>${esc(fmtDay(shiftIso(days[days.length - 1].date, 1), { day: 'numeric' }))}</b></div>`
+            ].join('') : '';
+
+            let top = '';
+            if (next) {
+                const at = toMinutes(next.it.time);
+                const wait = at == null ? null : at - nowMinutes();
+                const when = wait != null && wait > 0 ? ' · in ' + fmtWait(wait) : (wait != null ? ' · now' : '');
+                const meta = [next.it.duration, costText(next.it), next.it.area].filter(Boolean).join(' · ');
+                top = `
+                <section class="upnext" aria-label="Up next">
+                    <div class="upnext-top"><p class="kicker">Up next${esc(when)}</p><span class="meta">${esc(next.it.time || '')}</span></div>
+                    <h3>${esc(next.it.name)}</h3>
+                    ${meta ? `<div class="meta">${esc(meta.toUpperCase())}</div>` : ''}
+                    <div class="upnext-actions">
+                        ${hasMap(next.it) ? `<a class="primary" href="${esc(mapUrl(next.it))}" target="_blank" rel="noopener">Directions ↗</a>` : ''}
+                        <button type="button" data-tick="${next.key}">Mark done</button>
+                    </div>
+                </section>`;
+            } else if (trip.summary && state.day === 0) {
+                top = `<p class="lead">${esc(trip.summary)}</p>`;
+            }
+
+            const heading = d.date === today ? 'Today' : fmtDay(d.date, { weekday: 'long' });
             return `
-                ${trip.summary && state.day === 0 ? `<div class="card" style="margin-top:4px"><p class="summary">${esc(trip.summary)}</p></div>` : ''}
-                <div class="days" role="group" aria-label="Days" style="margin-top:12px">
-                    ${days.map((x, i) => `
-                        <button class="day-chip ${x.date === today ? 'today' : ''}" data-day="${i}" aria-pressed="${i === state.day}">
-                            <b>Day ${i + 1}</b><small>${esc(fmtDay(x.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</small>
-                        </button>`).join('')}
-                </div>
-                <div class="section-title"><h2>${esc(d.title || 'Day ' + (state.day + 1))}</h2><span>${doneCount}/${items.length} done</span></div>
-                <div class="bar" style="margin-bottom:12px"><i style="width:${items.length ? (doneCount / items.length) * 100 : 0}%"></i></div>
+                <div class="days" role="group" aria-label="Days">${strip}</div>
+                ${top}
+                <div class="section-title"><h2>${esc(heading)}</h2><span>${doneCount} / ${items.length} done</span></div>
+                <div class="bar" style="margin-top:10px"><i style="width:${items.length ? (doneCount / items.length) * 100 : 0}%"></i></div>
                 <ul class="items">
                     ${items.map((it, i) => {
                         const key = state.day + '-' + i;
                         const done = !!state.done[key];
-                        const meta = [it.area, it.duration].filter(Boolean).join(' · ');
+                        const cost = costText(it);
+                        const meta = [
+                            it.area ? `<span>${esc(it.area)}</span>` : '',
+                            it.duration ? `<span>${esc(it.duration)}</span>` : '',
+                            cost ? `<span class="cost">${esc(cost)}</span>` : '',
+                            hasMap(it) ? `<a href="${esc(mapUrl(it))}" target="_blank" rel="noopener">Map ↗</a>` : ''
+                        ].filter(Boolean);
                         return `
-                        <li class="item ${done ? 'done' : ''}">
+                        <li class="item ${done ? 'done' : ''} ${next && next.key === key ? 'next' : ''}">
                             <div class="item-time">${esc(it.time || '')}</div>
                             <div class="item-body">
-                                <div class="item-name">${esc(it.emoji || ITEM_EMOJI[it.category] || '📍')} ${esc(it.name)}</div>
-                                ${meta ? `<div class="item-meta">${esc(meta)}</div>` : ''}
+                                <div class="item-name">${esc(it.name)}</div>
+                                ${meta.length ? `<div class="item-meta">${meta.join('')}</div>` : ''}
                                 ${it.note ? `<div class="item-note">${esc(it.note)}</div>` : ''}
-                                <div class="item-links">
-                                    ${it.category !== 'transport' && it.category !== 'stay' ? `<a class="pill" href="${esc(mapUrl(it))}" target="_blank" rel="noopener">📍 Map</a>` : ''}
-                                    ${it.cost ? `<span class="pill cost">${esc(money(it.cost))}${it.costNote ? ' ' + esc(it.costNote) : ''}</span>` : (it.cost === 0 ? `<span class="pill cost">Free${it.costNote ? ' ' + esc(it.costNote) : ''}</span>` : '')}
-                                </div>
                             </div>
                             <input type="checkbox" class="check" data-done="${key}" ${done ? 'checked' : ''} aria-label="Mark ${esc(it.name)} done" />
                         </li>`;
                     }).join('')}
                 </ul>
-                ${d.backup ? `<div class="backup"><span aria-hidden="true">☔</span><div><b>Rain plan</b>${esc(d.backup)}</div></div>` : ''}`;
+                ${d.backup ? `<div class="backup"><p class="kicker">If it rains</p>${esc(d.backup)}</div>` : ''}`;
         }
 
         // ---- Budget ----
@@ -283,38 +402,34 @@
             const byCat = {};
             state.expenses.forEach((e) => { byCat[e.category] = (byCat[e.category] || 0) + e.amount; });
             return `
-                <div class="section-title"><h2>Budget</h2><span>${esc(money(trip.budgetPerDay || 0))}/day per person</span></div>
-                <div class="card">
-                    <div class="stats">
-                        <div class="stat"><small>Budget</small><b>${esc(money(total))}</b></div>
-                        <div class="stat"><small>Planned</small><b>${esc(money(plannedCost()))}</b></div>
-                        <div class="stat"><small>${left < 0 ? 'Over by' : 'Left'}</small><b style="color:${left < 0 ? '#b91c1c' : 'inherit'}">${esc(money(Math.abs(left)))}</b></div>
-                    </div>
-                    <div class="bar ${left < 0 ? 'over' : ''}"><i style="width:${total ? Math.min(used / total, 1) * 100 : 0}%"></i></div>
-                    <p class="muted" style="font-size:12px;margin:8px 0 0">Spent ${esc(money(used))}. All amounts are per person: log your own share. "Planned" adds up the ticket and food costs in the itinerary.</p>
-                    ${used ? `<div class="cats">${Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([c, amt]) => {
-                        const cat = CATEGORIES[c] || CATEGORIES.other;
-                        return `<div class="cat-row"><span>${cat.emoji}</span><span>${cat.label}</span><b>${esc(money(amt))}</b>
-                            <div class="bar"><i style="width:${(amt / used) * 100}%;background:${cat.color}"></i></div></div>`;
-                    }).join('')}</div>` : ''}
+                <div class="section-title"><h2>Budget</h2><span>${esc(money(trip.budgetPerDay || 0))} / day per person</span></div>
+                <div class="stats">
+                    <div class="stat"><small>Budget</small><b>${esc(money(total))}</b></div>
+                    <div class="stat"><small>Planned</small><b>${esc(money(plannedCost()))}</b></div>
+                    <div class="stat"><small>${left < 0 ? 'Over by' : 'Left'}</small><b class="${left < 0 ? 'over' : ''}">${esc(money(Math.abs(left)))}</b></div>
                 </div>
+                <div class="bar ${left < 0 ? 'over' : ''}"><i style="width:${total ? Math.min(used / total, 1) * 100 : 0}%"></i></div>
+                <p class="fine">Spent ${esc(money(used))}. All amounts are per person: log your own share. "Planned" adds up the ticket and food costs in the itinerary.</p>
+                ${used ? `<div class="cats">${Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([c, amt]) => `
+                    <div class="cat-row"><span>${esc(CATEGORIES[c] || CATEGORIES.other)}</span><b>${esc(money(amt))}</b>
+                        <div class="bar"><i style="width:${(amt / used) * 100}%"></i></div></div>`).join('')}</div>` : ''}
 
                 <div class="section-title"><h2>Add an expense</h2></div>
-                <form class="card form" id="expenseForm">
+                <form class="form" id="expenseForm">
                     <input class="input" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Amount" required aria-label="Amount" />
                     <select class="input" name="category" aria-label="Category">
-                        ${Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${k === 'food' ? 'selected' : ''}>${c.emoji} ${c.label}</option>`).join('')}
+                        ${Object.entries(CATEGORIES).map(([k, label]) => `<option value="${k}" ${k === 'food' ? 'selected' : ''}>${label}</option>`).join('')}
                     </select>
                     <input class="input wide" name="note" placeholder="Note (optional)" maxlength="80" aria-label="Note" />
-                    <button class="btn wide" type="submit">Add</button>
+                    <button class="btn wide" type="submit">Add expense</button>
                 </form>
 
                 ${state.expenses.length ? `
                 <div class="section-title"><h2>Spending</h2><span>${state.expenses.length}</span></div>
-                <ul class="list">
+                <ul class="list" style="margin-top:8px">
                     ${state.expenses.slice().reverse().map((e) => {
-                        const cat = CATEGORIES[e.category] || CATEGORIES.other;
-                        return `<li class="row"><span>${cat.emoji}</span><span>${esc(e.note || cat.label)}<small>${esc(fmtDay(e.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</small></span>
+                        const label = CATEGORIES[e.category] || CATEGORIES.other;
+                        return `<li class="row"><span>${esc(e.note || label)}<small>${esc(label)} · ${esc(fmtDay(e.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</small></span>
                             <b>${esc(money(e.amount))}</b><button class="x" data-del="${esc(e.id)}" aria-label="Delete">×</button></li>`;
                     }).join('')}
                 </ul>` : ''}`;
@@ -325,8 +440,8 @@
             const tips = trip.tips || [];
             return `
                 <div class="section-title"><h2>Local tips</h2><span>${tips.length}</span></div>
-                ${tips.length ? `<div class="list">${tips.map((t) => `
-                    <div class="card tip"><span class="chip">${esc(t.chip || 'Tip')}</span><p>${esc(t.text)}</p></div>`).join('')}</div>`
+                ${tips.length ? `<div style="margin-top:4px">${tips.map((t) => `
+                    <div class="tip"><p class="kicker">${esc(t.chip || 'Tip')}</p><p>${esc(t.text)}</p></div>`).join('')}</div>`
                 : '<p class="muted">No tips for this trip.</p>'}`;
         }
 
@@ -335,10 +450,10 @@
             const list = trip.packing || [];
             const packed = list.filter((_, i) => state.packed[i]).length;
             return `
-                <div class="section-title"><h2>Packing list</h2><span>${packed}/${list.length} packed</span></div>
-                <div class="bar" style="margin-bottom:12px"><i style="width:${list.length ? (packed / list.length) * 100 : 0}%"></i></div>
-                <div class="list">
-                    ${list.map((p, i) => `<label class="pack"><input type="checkbox" class="check" data-pack="${i}" ${state.packed[i] ? 'checked' : ''} /><span>${esc(p)}</span></label>`).join('')}
+                <div class="section-title"><h2>Packing list</h2><span>${packed} / ${list.length} packed</span></div>
+                <div class="bar" style="margin:10px 0 4px"><i style="width:${list.length ? (packed / list.length) * 100 : 0}%"></i></div>
+                <div>
+                    ${list.map((p, i) => `<label class="pack"><span>${esc(p)}</span><input type="checkbox" class="check" data-pack="${i}" ${state.packed[i] ? 'checked' : ''} /></label>`).join('')}
                 </div>
                 <div class="foot">
                     <p>Your ticks and expenses are saved on this device only.</p>
@@ -352,8 +467,9 @@
         function render() {
             if (!VIEWS[state.tab]) state.tab = 'plan';
             document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
+            renderHero();
             $('#view').innerHTML = VIEWS[state.tab]();
-            const active = document.querySelector('.day-chip[aria-pressed="true"]');
+            const active = document.querySelector('.day[aria-pressed="true"]');
             if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
         }
 
@@ -369,11 +485,13 @@
         $('#view').addEventListener('click', (e) => {
             const day = e.target.closest('[data-day]');
             if (day) { state.day = Number(day.dataset.day); save(); render(); return; }
+            const tick = e.target.closest('[data-tick]');
+            if (tick) { state.done[tick.dataset.tick] = true; save(); render(); return; }
             const del = e.target.closest('[data-del]');
             if (del) { state.expenses = state.expenses.filter((x) => x.id !== del.dataset.del); save(); render(); return; }
             if (e.target.id === 'resetBtn' && confirm('Clear your ticks and expenses for this trip?')) {
                 const tab = state.tab;
-                state = blank(); state.tab = tab; state.day = 0;
+                state = blank(); state.tab = tab; state.day = todayIndex >= 0 ? todayIndex : 0;
                 save(); render();
             }
         });
@@ -394,13 +512,20 @@
             save(); render();
         });
 
-        // Emoji favicon from the trip
+        // Keep "Up next · in 20 min" current. Only the Plan tab, so a half-typed expense is never wiped.
+        setInterval(() => {
+            if (state.tab !== 'plan' || !upNext()) return;
+            const y = $('#view').scrollTop;
+            render();
+            $('#view').scrollTop = y;
+        }, 60000);
+
+        // Favicon from the trip emoji (the page itself shows none)
         const icon = document.createElement('link');
         icon.rel = 'icon';
         icon.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">' + esc(trip.emoji || '🧳') + '</text></svg>');
         document.head.appendChild(icon);
 
-        renderHero();
         render();
     })();
     </script>

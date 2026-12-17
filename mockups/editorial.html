@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JourneyMate · editorial mockup v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+    --sans: 'Hanken Grotesk', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  /* Light: warm paper, dark ink, one terracotta accent */
+  .phone {
+    --paper: oklch(97% 0.012 80);
+    --paper-warm: oklch(94% 0.018 75);
+    --ink: oklch(22% 0.025 250);
+    --ink-soft: oklch(38% 0.02 245);
+    --ink-faint: oklch(58% 0.018 240);
+    --rule: oklch(86% 0.015 75);
+    --accent: oklch(52% 0.14 42);
+    --on-ink: oklch(97% 0.012 80);
+  }
+  /* Dark: deep ink "night" paper, same accent lifted for contrast */
+  .phone.dark {
+    --paper: oklch(19% 0.02 250);
+    --paper-warm: oklch(24% 0.022 250);
+    --ink: oklch(94% 0.015 80);
+    --ink-soft: oklch(80% 0.015 80);
+    --ink-faint: oklch(62% 0.015 245);
+    --rule: oklch(32% 0.02 250);
+    --accent: oklch(74% 0.12 52);
+    --on-ink: oklch(19% 0.02 250);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: oklch(88% 0.01 80); font-family: var(--sans); color: oklch(22% 0.025 250); padding: 40px 24px 60px; }
+  .board-title { font-family: var(--serif); font-size: 28px; font-weight: 400; text-align: center; }
+  .board-title em { color: oklch(52% 0.14 42); }
+  .board-sub { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: oklch(38% 0.02 245); text-align: center; margin: 8px 0 36px; }
+  .board { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+  .frame { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .caption { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: oklch(38% 0.02 245); text-align: center; line-height: 1.6; }
+  .caption small { display: block; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 12px; color: oklch(50% 0.02 245); }
+
+  .phone {
+    width: 375px; height: 780px;
+    background: var(--paper); color: var(--ink);
+    border-radius: 36px; border: 10px solid oklch(20% 0.01 250);
+    overflow: hidden; position: relative;
+    display: flex; flex-direction: column;
+  }
+  .screen { flex: 1; overflow: hidden; padding: 18px 22px 0; }
+
+  /* type */
+  .kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .h1 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: -.01em; }
+  .h1 em { font-style: italic; color: var(--accent); }
+  .h2 { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.15; }
+  .meta { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); letter-spacing: .02em; }
+
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; }
+  .wordmark { font-family: var(--serif); font-size: 18px; }
+  .wordmark em { color: var(--accent); }
+  .textlink { font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+
+  /* photo placeholder: stands in for a real destination photo */
+  .photo {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(120% 70% at 70% 110%, oklch(42% 0.06 150) 0 40%, transparent 41%),
+      radial-gradient(90% 60% at 10% 105%, oklch(36% 0.05 160) 0 45%, transparent 46%),
+      linear-gradient(175deg, oklch(78% 0.05 230), oklch(62% 0.07 215) 55%, oklch(52% 0.06 200));
+  }
+  .photo.dusk {
+    background:
+      radial-gradient(120% 70% at 70% 110%, oklch(26% 0.04 260) 0 40%, transparent 41%),
+      radial-gradient(90% 60% at 10% 105%, oklch(22% 0.03 260) 0 45%, transparent 46%),
+      linear-gradient(175deg, oklch(42% 0.08 280), oklch(58% 0.12 40) 60%, oklch(70% 0.13 60));
+  }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, oklch(15% 0.02 250 / .25) 0%, transparent 30%, transparent 45%, oklch(15% 0.02 250 / .78) 100%); }
+  .photo > * { position: relative; z-index: 1; }
+  .photo .ph-label { position: absolute; top: 12px; right: 14px; z-index: 2; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: oklch(97% 0.01 80 / .7); border: 1px dashed oklch(97% 0.01 80 / .45); padding: 2px 6px; }
+  .on-photo { color: oklch(97% 0.012 80); }
+  .on-photo .kicker { color: oklch(88% 0.07 60); }
+  .on-photo .h1 em { color: oklch(88% 0.07 60); }
+  .on-photo .meta { color: oklch(92% 0.01 80 / .85); }
+
+  /* 01 trip list */
+  .hero-card { height: 230px; margin-top: 4px; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; border-radius: 4px; }
+  .hero-card .h1 { font-size: 34px; margin: 6px 0 10px; }
+  .hero-card .facts { display: flex; gap: 18px; border-top: 1px solid oklch(97% 0.01 80 / .35); padding-top: 10px; }
+  .hero-card .facts b { display: block; font-family: var(--serif); font-weight: 400; font-size: 20px; }
+  .hero-card .facts span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: oklch(92% 0.01 80 / .8); }
+
+  .filters { display: flex; gap: 22px; border-bottom: 1px solid var(--rule); margin-top: 18px; }
+  .filters span { font-size: 14px; color: var(--ink-faint); padding: 10px 0; }
+  .filters .on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .trip { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 15px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .trip .name { font-family: var(--serif); font-size: 22px; }
+  .trip .dates { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
+  .trip .arrow { font-size: 18px; color: var(--ink-faint); grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+
+  /* 02/03 trip page */
+  .trip-hero { height: 220px; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 22px 18px; }
+  .trip-hero .ph-label { top: 44px; right: 22px; }
+  .trip-hero .bar { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+  .trip-hero .h1 { font-size: 34px; margin-top: 6px; }
+  .trip-hero .meta { margin-top: 8px; }
+
+  .datestrip { display: flex; gap: 0; border-bottom: 1px solid var(--rule); margin: 0 -22px; padding: 0 22px; overflow: hidden; }
+  .datestrip div { min-width: 64px; padding: 10px 0 9px; text-align: left; }
+  .datestrip .wd { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--ink-faint); }
+  .datestrip .dn { font-family: var(--serif); font-size: 22px; line-height: 1.1; color: var(--ink-faint); }
+  .datestrip .on { box-shadow: inset 0 -2px 0 var(--accent); }
+  .datestrip .on .wd { color: var(--accent); }
+  .datestrip .on .dn { color: var(--ink); }
+  .datestrip .out .dn, .datestrip .out .wd { opacity: .35; }
+
+  .upnext { margin-top: 16px; padding: 14px 16px 14px; background: var(--paper-warm); border-left: 2px solid var(--accent); }
+  .upnext .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .upnext .h2 { margin: 6px 0 2px; font-size: 23px; }
+  .upnext .actions { display: flex; gap: 10px; margin-top: 12px; }
+  .upnext .actions span { flex: 1; text-align: center; font-size: 13px; font-weight: 600; padding: 11px 0; border: 1px solid var(--ink); border-radius: 2px; }
+  .upnext .actions .primary { background: var(--ink); color: var(--on-ink); }
+
+  .dayhead { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 0; }
+  .progress { height: 2px; background: var(--rule); margin: 9px 0 0; }
+  .progress i { display: block; height: 100%; background: var(--accent); }
+
+  .stop { display: grid; grid-template-columns: 48px 1fr 44px; gap: 0 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .stop .t { font-family: var(--mono); font-size: 12px; padding-top: 3px; }
+  .stop .nm { font-family: var(--serif); font-size: 18px; line-height: 1.2; }
+  .stop .sm { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin-top: 3px; letter-spacing: .02em; }
+  .stop .sm .cost { color: var(--accent); }
+  .check { width: 44px; height: 32px; display: grid; place-items: center; }
+  .check span { width: 22px; height: 22px; border: 1.5px solid var(--ink-faint); border-radius: 3px; display: grid; place-items: center; font-size: 13px; color: var(--on-ink); }
+  .stop.done .check span { background: var(--ink); border-color: var(--ink); }
+  .stop.done .nm { color: var(--ink-faint); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .stop.now .t { color: var(--accent); }
+
+  /* 04 form */
+  .field { padding: 14px 0 10px; border-bottom: 1px solid var(--rule); }
+  .field label { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 6px; }
+  .field .v { font-family: var(--serif); font-size: 22px; }
+  .field .v.ph { color: var(--ink-faint); font-style: italic; }
+  .field.focus { border-bottom: 2px solid var(--ink); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chips span { font-size: 13px; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-soft); }
+  .chips .on { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .btn { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 22px; padding: 16px 18px; background: var(--ink); color: var(--on-ink); font-family: var(--sans); font-size: 15px; font-weight: 600; border: 0; border-radius: 2px; }
+
+  .tabbar { display: flex; border-top: 1px solid var(--rule); background: var(--paper); padding: 0 8px 18px; }
+  .tabbar span { flex: 1; text-align: center; font-size: 12.5px; color: var(--ink-faint); padding: 14px 0 0; position: relative; }
+  .tabbar .on { color: var(--ink); font-weight: 600; }
+  .tabbar .on::before { content: ""; position: absolute; top: -1px; left: 30%; right: 30%; height: 2px; background: var(--accent); }
+</style>
+</head>
+<body>
+  <h1 class="board-title">JourneyMate, <em>without the AI gloss.</em></h1>
+  <p class="board-sub">Editorial direction v2 · with layout patterns borrowed from TREK · mockup only</p>
+
+  <div class="board">
+
+    <!-- 01 Trip list -->
+    <div class="frame">
+      <div class="phone">
+        <div class="screen">
+          <div class="topbar">
+            <span class="wordmark">Journey<em>Mate</em></span>
+            <a class="textlink" href="#">New trip</a>
+          </div>
+
+          <div class="photo hero-card on-photo">
+            <span class="ph-label">Photo</span>
+            <p class="kicker">Next trip · in 5 days</p>
+            <h2 class="h1">Brisbane, <em>long weekend.</em></h2>
+            <div class="facts">
+              <div><b>18–20</b><span>Dec</span></div>
+              <div><b>2</b><span>Travellers</span></div>
+              <div><b>23</b><span>Stops</span></div>
+            </div>
+          </div>
+
+          <div class="filters">
+            <span class="on">Upcoming</span><span>Completed</span><span>Cancelled</span>
+          </div>
+          <div class="trip">
+            <span class="name">Gold Coast</span><span class="arrow">→</span>
+            <span class="dates">25 – 29 DEC 2026 · 5 DAYS</span>
+          </div>
+          <div class="trip">
+            <span class="name">Sunshine Coast</span><span class="arrow">→</span>
+            <span class="dates">12 – 15 JAN 2027 · 4 DAYS</span>
+          </div>
+          <div class="trip">
+            <span class="name">Sydney</span><span class="arrow">→</span>
+            <span class="dates">18 – 22 FEB 2027 · 5 DAYS</span>
+          </div>
+        </div>
+        <nav class="tabbar"><span class="on">Trips</span><span>Planner</span><span>Map</span><span>Profile</span></nav>
+      </div>
+      <p class="caption">01 · Trip list<small>The next trip gets a big photo card</small></p>
+    </div>
+
+    <!-- 02 Trip page, light, daytime -->
+    <div class="frame">
+      <div class="phone">
+        <div class="photo trip-hero on-photo">
+          <span class="ph-label">Photo · South Bank</span>
+          <div class="bar"><span>← Trips</span><span>Share</span></div>
+          <div>
+            <p class="kicker">Day 1 of 3</p>
+            <h2 class="h1">Arrive and <em>the galleries.</em></h2>
+            <p class="meta">BRISBANE · 2 TRAVELLERS · 31°C, STORMS AFTER 3PM</p>
+          </div>
+        </div>
+        <div class="screen" style="padding-top:0">
+          <div class="datestrip">
+            <div class="out"><div class="wd">THU</div><div class="dn">17</div></div>
+            <div class="on"><div class="wd">FRI</div><div class="dn">18</div></div>
+            <div><div class="wd">SAT</div><div class="dn">19</div></div>
+            <div><div class="wd">SUN</div><div class="dn">20</div></div>
+            <div class="out"><div class="wd">MON</div><div class="dn">21</div></div>
+          </div>
+
+          <div class="upnext">
+            <div class="row"><span class="kicker">Up next · in 20 min</span><span class="meta">13:15</span></div>
+            <h3 class="h2">Lunch on Fish Lane</h3>
+            <p class="meta">1 H · ABOUT $25 · 6 MIN WALK</p>
+            <div class="actions"><span class="primary">Directions ↗</span><span>Mark done</span></div>
+          </div>
+
+          <div class="dayhead"><h3 class="h2">Today</h3><span class="meta">2 / 6 DONE</span></div>
+          <div class="progress"><i style="width:33%"></i></div>
+          <div class="stop done">
+            <span class="t">12:15</span>
+            <div><div class="nm">Train to South Brisbane</div><div class="sm">45 MIN · <span class="cost">$20</span></div></div>
+            <div class="check"><span>✓</span></div>
+          </div>
+          <div class="stop now">
+            <span class="t">13:15</span>
+            <div><div class="nm">Lunch on Fish Lane</div><div class="sm">1 H · <span class="cost">$25</span> · MAP ↗</div></div>
+            <div class="check"><span></span></div>
+          </div>
+          <div class="stop">
+            <span class="t">14:30</span>
+            <div><div class="nm">QAGOMA</div><div class="sm">2 H · FREE · MAP ↗</div></div>
+            <div class="check"><span></span></div>
+          </div>
+        </div>
+        <nav class="tabbar"><span class="on">Plan</span><span>Budget</span><span>Tips</span><span>Pack</span></nav>
+      </div>
+      <p class="caption">02 · Trip page, daytime<small>Photo header, week strip, Up next card</small></p>
+    </div>
+
+    <!-- 03 Trip page, dark, evening -->
+    <div class="frame">
+      <div class="phone dark">
+        <div class="photo dusk trip-hero on-photo">
+          <span class="ph-label">Photo · Northshore</span>
+          <div class="bar"><span>← Trips</span><span>Share</span></div>
+          <div>
+            <p class="kicker">Day 2 of 3</p>
+            <h2 class="h1">Koalas and <em>a night market.</em></h2>
+            <p class="meta">BRISBANE · SAT 19 DEC · SUNSET 18:42</p>
+          </div>
+        </div>
+        <div class="screen" style="padding-top:0">
+          <div class="datestrip">
+            <div class="out"><div class="wd">THU</div><div class="dn">17</div></div>
+            <div><div class="wd">FRI</div><div class="dn">18</div></div>
+            <div class="on"><div class="wd">SAT</div><div class="dn">19</div></div>
+            <div><div class="wd">SUN</div><div class="dn">20</div></div>
+            <div class="out"><div class="wd">MON</div><div class="dn">21</div></div>
+          </div>
+
+          <div class="upnext">
+            <div class="row"><span class="kicker">Up next · in 35 min</span><span class="meta">19:45</span></div>
+            <h3 class="h2">CityCat back to South Brisbane</h3>
+            <p class="meta">50 MIN · $0.50 · NORTHSHORE HAMILTON</p>
+            <div class="actions"><span class="primary">Directions ↗</span><span>Mark done</span></div>
+          </div>
+
+          <div class="dayhead"><h3 class="h2">Tonight</h3><span class="meta">7 / 8 DONE</span></div>
+          <div class="progress"><i style="width:87%"></i></div>
+          <div class="stop done">
+            <span class="t">16:00</span>
+            <div><div class="nm">CityCat to Northshore</div><div class="sm">50 MIN · <span class="cost">$0.50</span></div></div>
+            <div class="check"><span>✓</span></div>
+          </div>
+          <div class="stop done">
+            <span class="t">17:00</span>
+            <div><div class="nm">Eat Street Northshore</div><div class="sm">2.5 H · <span class="cost">$30</span></div></div>
+            <div class="check"><span>✓</span></div>
+          </div>
+          <div class="stop now">
+            <span class="t">19:45</span>
+            <div><div class="nm">Back to South Brisbane</div><div class="sm">50 MIN · <span class="cost">$0.50</span></div></div>
+            <div class="check"><span></span></div>
+          </div>
+        </div>
+        <nav class="tabbar"><span class="on">Plan</span><span>Budget</span><span>Tips</span><span>Pack</span></nav>
+      </div>
+      <p class="caption">03 · Trip page, evening (dark)<small>Same layout, night palette</small></p>
+    </div>
+
+    <!-- 04 New trip -->
+    <div class="frame">
+      <div class="phone">
+        <div class="screen">
+          <div class="topbar">
+            <a class="textlink" href="#" style="border:0">← Back</a>
+            <span class="meta">STEP 1 OF 2</span>
+          </div>
+          <p class="kicker" style="margin-top:10px">New trip</p>
+          <h2 class="h1" style="margin-top:8px">Where are you <em>heading?</em></h2>
+          <div style="margin-top:20px">
+            <div class="field focus"><label>Destination</label><div class="v ph">e.g. Brisbane</div></div>
+            <div class="row2">
+              <div class="field"><label>From</label><div class="v">Fri 18 Dec</div></div>
+              <div class="field"><label>To</label><div class="v">Sun 20 Dec</div></div>
+            </div>
+            <div class="field"><label>Budget per day</label><div class="v">A$100</div></div>
+            <div class="field" style="border:0"><label>Pace</label>
+              <div class="chips"><span>Slow</span><span class="on">Balanced</span><span>Packed</span></div>
+            </div>
+            <div class="field" style="border:0;padding-top:4px"><label>Into</label>
+              <div class="chips"><span class="on">Food</span><span>Galleries</span><span class="on">Nature</span><span>Nightlife</span></div>
+            </div>
+          </div>
+          <button class="btn"><span>Plan this trip</span><span>→</span></button>
+        </div>
+        <nav class="tabbar"><span>Trips</span><span class="on">Planner</span><span>Map</span><span>Profile</span></nav>
+      </div>
+      <p class="caption">04 · New trip<small>Unchanged from v1</small></p>
+    </div>
+
+  </div>
+</body>
+</html>
