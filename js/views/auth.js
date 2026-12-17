@@ -7,14 +7,12 @@ export function login() {
         html: `
             <section class="card center auth-card" aria-labelledby="loginTitle">
                 <div class="brand">
-                    <div class="brand-logo">
-                        <img src="assets/icon-192.png" alt="" width="77" height="77">
-                    </div>
-                    <h1 class="brand-title">JourneyMate</h1>
-                    <p class="brand-sub">Plan less, experience more</p>
+                    <p class="kicker">Trip planner</p>
+                    <h1 class="brand-title">Journey<em>Mate</em></h1>
+                    <p class="brand-sub">Plan less, <em>experience more.</em></p>
                 </div>
 
-                <h2 class="title" id="loginTitle">Sign in</h2>
+                <h2 class="title" id="loginTitle" hidden>Sign in</h2>
 
                 <form id="loginForm" autocomplete="on">
                     <div class="form-group">
@@ -25,17 +23,16 @@ export function login() {
                         <label for="password">Password</label>
                         <input id="password" name="password" class="input" type="password" placeholder="••••••••" autocomplete="current-password" required minlength="4" />
                     </div>
-                    <button class="btn" type="submit">Sign In</button>
+                    <p class="forgot"><a href="#" class="link" id="forgotLink">Forgot password?</a></p>
+                    <button class="btn split" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
                 </form>
 
-                <div class="actions">
-                    <button class="btn outline" data-social>Continue with Google</button>
-                    <button class="btn outline" data-social>Continue with Facebook</button>
+                <div class="actions two">
+                    <button class="btn outline" data-social aria-label="Continue with Google">Google</button>
+                    <button class="btn outline" data-social aria-label="Continue with Facebook">Facebook</button>
                 </div>
 
-                <p class="helper"><a href="#" class="link" id="forgotLink">Forgot Password?</a></p>
-                <hr class="soft" />
-                <p class="helper">Don't have an account? <a href="#/signup" class="link">Sign Up</a></p>
+                <p class="helper" style="margin-top:22px">No account? <a href="#/signup" class="link">Sign up</a></p>
                 <p class="helper"><button class="link-btn" id="demoBtn">Just looking? Try the demo →</button></p>
                 ${legal()}
             </section>
@@ -64,8 +61,8 @@ export function signup() {
     return {
         html: `
             <section class="card center auth-card" aria-labelledby="signupTitle">
-                <h2 class="title" id="signupTitle">Create account</h2>
-                <p class="kicker">Takes less than a minute.</p>
+                <p class="kicker">Takes less than a minute</p>
+                <h2 class="h1" id="signupTitle" style="margin-bottom:22px">Create an <em>account.</em></h2>
                 <form id="signupForm">
                     <div class="form-group">
                         <label for="name">Name</label>

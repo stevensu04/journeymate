@@ -42,6 +42,27 @@ export function money(n) {
     const v = Number(n) || 0;
     return '$' + v.toLocaleString('en-AU', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 }
+// "11 – 13 Dec 2026", "28 Dec 2026 – 2 Jan 2027"
+export function prettyRange(start, end) {
+    const a = parseDate(start), b = parseDate(end);
+    if (!a || !b) return prettyDate(start);
+    const mon = (d) => MONTHS[d.getMonth()].slice(0, 3);
+    if (fmt(a) === fmt(b)) return prettyDate(start);
+    if (a.getFullYear() !== b.getFullYear()) return `${prettyDate(start)} – ${prettyDate(end)}`;
+    if (a.getMonth() !== b.getMonth()) return `${a.getDate()} ${mon(a)} – ${b.getDate()} ${mon(b)} ${b.getFullYear()}`;
+    return `${a.getDate()} – ${b.getDate()} ${mon(b)} ${b.getFullYear()}`;
+}
+// "In 5 days", "Tomorrow", "Today", "On now" for an upcoming trip
+export function untilText(start, end) {
+    const t = today();
+    if (start > t) {
+        const n = nights(t, start);
+        return n === 1 ? 'Tomorrow' : `In ${n} days`;
+    }
+    return start === t ? 'Today' : (end >= t ? 'On now' : '');
+}
+export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 export function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 
 export function parseQuery(str = '') {

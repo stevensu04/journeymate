@@ -14,7 +14,6 @@ store.onNotify(toast);
 $$('#bottomNav .tab').forEach(btn => {
     btn.onclick = () => { location.hash = btn.dataset.route; };
 });
-$('#fabNewPlan').onclick = () => { location.hash = '#/dates'; };
 
 initAi();
 window.addEventListener('hashchange', render);

@@ -1,4 +1,4 @@
-import { $, $$, esc, prettyDate, currentParams, legal } from '../utils.js';
+import { $, $$, esc, nights, prettyRange, untilText, plural, currentParams, legal } from '../utils.js';
 import * as store from '../store.js';
 import { toast } from '../ui/toast.js';
 import { confirmSheet } from '../ui/sheet.js';
@@ -8,30 +8,30 @@ import { render } from '../router.js';
 
 const FILTERS = ['upcoming', 'completed', 'canceled'];
 
-function card(t) {
+function card(t, isNext) {
     const status = store.tripStatus(t);
     const review = status === 'completed' ? store.getReview('trip', t.id) : null;
+    const n = nights(t.start, t.end);
     return `
-        <article class="trip-card" data-id="${esc(t.id)}">
-            <div class="trip-thumb" aria-hidden="true">${esc(t.emoji)}</div>
-            <div class="trip-main">
-                <div class="trip-title">${esc(t.city)}</div>
-                <div class="trip-dates">
-                    <div><span class="muted">Check In</span><strong>${prettyDate(t.start)}</strong></div>
-                    <div><span class="muted">Check Out</span><strong>${prettyDate(t.end)}</strong></div>
-                </div>
-                <div class="trip-cta">
-                    <button class="pill" data-action="view">VIEW DETAILS</button>
-                    ${status === 'completed'
-                        ? (review ? `<span class="trip-rated">${stars(review.rating, { size: 'sm' })}</span>`
-                                  : `<button class="pill alt" data-action="rate">★ RATE TRIP</button>`)
-                        : ''}
-                </div>
+        <article class="trip-card ${isNext ? 'next' : ''}" data-id="${esc(t.id)}">
+            <button class="trip-open" data-action="view" aria-label="Open your ${esc(t.city)} trip">
+                <span class="trip-title">${esc(t.city)}</span>
+                <span class="trip-dates">${prettyRange(t.start, t.end)} · ${plural(n, 'night')}</span>
+            </button>
+            <div class="trip-cta">
+                ${status === 'upcoming' ? `<span class="trip-when">${untilText(t.start, t.end)}</span>` : ''}
+                ${status === 'completed'
+                    ? (review ? `<span class="trip-rated">${stars(review.rating, { size: 'sm' })}</span>`
+                              : `<button class="chip-btn" data-action="rate">Rate trip</button>`)
+                    : ''}
             </div>
             <button class="card-x" title="Remove" aria-label="Remove ${esc(t.city)}" data-action="delete">×</button>
         </article>
     `;
 }
+
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const HEADLINES = { upcoming: 'coming up', completed: 'behind you', canceled: 'called off' };
 
 export function home() {
     const current = FILTERS.includes(currentParams().f) ? currentParams().f : 'upcoming';
@@ -44,29 +44,29 @@ export function home() {
         html: `
             <section class="center">
                 <div class="topbar">
-                    <div class="topbar-title">MyJourney</div>
-                    <button class="topbar-btn" id="newTripBtn" aria-label="New trip">＋</button>
+                    <div class="wordmark">Journey<em>Mate</em></div>
+                    <button class="topbar-btn" id="newTripBtn">New trip</button>
                 </div>
+                <p class="kicker">MyJourney</p>
+                <h1 class="h1">${WORDS[list.length] || list.length} ${list.length === 1 ? 'trip' : 'trips'} <em>${HEADLINES[current]}.</em></h1>
 
                 <div class="segmented" role="tablist">
                     ${FILTERS.map(f => `<button class="seg ${f === current ? 'active' : ''}" role="tab" aria-selected="${f === current}" data-filter="${f}">${f.charAt(0).toUpperCase() + f.slice(1)}</button>`).join('')}
                 </div>
 
-                ${todo && current !== 'canceled' ? `
-                <a class="nudge" href="#/reviews">
-                    <span aria-hidden="true">✍️</span>
-                    <span><b>${todo} to review</b> · earn 🪙 for helpful reviews</span>
-                    <span class="chev" aria-hidden="true">›</span>
-                </a>` : ''}
-
                 <div id="tripList" class="trip-list">
-                    ${list.map(card).join('') || `
+                    ${list.map((t, i) => card(t, current === 'upcoming' && i === 0)).join('') || `
                         <div class="empty">
-                            <div class="empty-icon" aria-hidden="true">🧭</div>
                             <p>No ${current} trips.</p>
                             ${current === 'upcoming' ? '<a class="btn sm" href="#/dates">Plan a trip</a>' : ''}
                         </div>`}
                 </div>
+
+                ${todo && current !== 'canceled' ? `
+                <a class="nudge" href="#/reviews">
+                    <span><b>${plural(todo, 'place')}</b> waiting for your review · earn tokens</span>
+                    <span class="chev" aria-hidden="true">→</span>
+                </a>` : ''}
                 ${legal()}
             </section>
         `,

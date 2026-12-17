@@ -47,8 +47,8 @@ export function openReviewSheet(type, ref) {
             const updateHint = () => {
                 const n = text.value.trim().length;
                 if (rewarded) hint.textContent = `${n} characters`;
-                else if (n >= min) hint.innerHTML = `${n} characters · <b>earns 🪙1</b>`;
-                else hint.textContent = `${n}/${min} characters to earn 🪙1`;
+                else if (n >= min) hint.innerHTML = `${n} characters · <b>earns 1 token</b>`;
+                else hint.textContent = `${n}/${min} characters to earn 1 token`;
             };
             text.oninput = updateHint;
             updateHint();

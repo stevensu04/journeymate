@@ -12,17 +12,16 @@ export function map(params) {
     const q = params.q || (nextTrip && nextTrip.city) || 'Brisbane';
     const local = placesForCity(q.split(',').pop());
     const picks = (local.length ? local : [...PLACES].sort((a, b) => b.rating - a.rating)).slice(0, 8);
-    const pickTitle = local.length ? `Picks in ${local[0].city}` : 'Top picks in Queensland';
+    const pickTitle = local.length ? `Picks in <em>${esc(local[0].city)}</em>` : 'Top picks in <em>Queensland</em>';
 
     return {
         html: `
             <section class="center">
-                <div class="card map-search">
-                    <h2 class="title">Map</h2>
-                    <p class="kicker">Search places and plan routes</p>
+                <div class="map-search">
+                    <p class="kicker">Map · search places and plan routes</p>
                     <form id="mapForm" class="search-row" role="search">
                         <input id="mapSearch" class="input" placeholder="Search a place" value="${esc(q)}" aria-label="Search a place" />
-                        <button class="btn sm" type="submit">Go</button>
+                        <button class="text-btn" type="submit">Search</button>
                     </form>
                 </div>
 
@@ -30,17 +29,17 @@ export function map(params) {
                     <iframe id="mapFrame" title="Map of ${esc(q)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                         src="${embedURL(q)}"></iframe>
                     <div class="map-overlay">
-                        <button class="loc-btn" id="useLocation">📍 Use my location</button>
+                        <button class="loc-btn" id="useLocation">Use my location</button>
                     </div>
                 </div>
 
                 <div class="actions">
-                    <button class="btn outline" id="openExternal">Open in Google Maps</button>
+                    <button class="btn outline" id="openExternal">Open in Google Maps ↗</button>
                 </div>
 
                 <div class="section-head">
-                    <h3>${esc(pickTitle)}</h3>
-                    <a class="link small" href="#/saved?tab=places">Saved ›</a>
+                    <h3>${pickTitle}</h3>
+                    <a class="link small" href="#/saved?tab=places">Saved →</a>
                 </div>
                 <div class="place-list" id="mapPicks">
                     ${picks.map(p => placeCard(p, { compact: true })).join('')}

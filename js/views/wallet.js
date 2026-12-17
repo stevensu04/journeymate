@@ -17,10 +17,10 @@ function tokensTab() {
     const history = [...s.ledger].sort((a, b) => b.at.localeCompare(a.at));
 
     return `
-        <div class="card token-card">
+        <div class="card token-card big">
             <div class="token-info">
-                <div class="token-label">AI Tokens</div>
-                <div class="token-num">🪙 <span data-token-balance>${store.balance()}</span></div>
+                <div class="token-label">AI tokens</div>
+                <div class="token-num"><span data-token-balance>${store.balance()}</span></div>
                 <div class="token-sub" data-claim-sub></div>
             </div>
             <button class="btn outline" id="walletClaim">Get daily token</button>
@@ -28,11 +28,11 @@ function tokensTab() {
 
         <div class="section-head"><h3>Ways to earn</h3></div>
         <ul class="earn-list">
-            <li><span class="earn-ic">📺</span><span class="earn-text"><b>Daily reward</b><small>${store.canClaimDaily() ? 'Available now' : 'Claimed today'}</small></span><span class="earn-amt">+1</span></li>
-            <li><span class="earn-ic">🔥</span><span class="earn-text"><b>${streak}-day streak</b><small>${nextBonus}</small></span><span class="earn-amt">+1 / +3</span></li>
-            <li><span class="earn-ic">✍️</span><span class="earn-text"><b>Write a review</b><small>${store.REVIEW_MIN_CHARS}+ characters · ${reviewsToday}/${store.REVIEW_DAILY_CAP} today</small></span><span class="earn-amt">+1</span></li>
-            <li><span class="earn-ic">🏁</span><span class="earn-text"><b>Complete a trip</b><small>Once per trip</small></span><span class="earn-amt">+2</span></li>
-            <li><span class="earn-ic">🏆</span><span class="earn-text"><b>Achievements</b><small>${unlocked}/${store.ACHIEVEMENTS.length} unlocked</small></span><span class="earn-amt">+1–3</span></li>
+            <li><span class="earn-text"><b>Daily reward</b><small>${store.canClaimDaily() ? 'Available now' : 'Claimed today'}</small></span><span class="earn-amt">+1</span></li>
+            <li><span class="earn-text"><b>${streak}-day streak</b><small>${nextBonus}</small></span><span class="earn-amt">+1 / +3</span></li>
+            <li><span class="earn-text"><b>Write a review</b><small>${store.REVIEW_MIN_CHARS}+ characters · ${reviewsToday}/${store.REVIEW_DAILY_CAP} today</small></span><span class="earn-amt">+1</span></li>
+            <li><span class="earn-text"><b>Complete a trip</b><small>Once per trip</small></span><span class="earn-amt">+2</span></li>
+            <li><span class="earn-text"><b>Achievements</b><small>${unlocked}/${store.ACHIEVEMENTS.length} unlocked</small></span><span class="earn-amt">+1–3</span></li>
         </ul>
 
         <div class="section-head"><h3>Achievements</h3></div>
@@ -53,7 +53,6 @@ function expensesTab(tripId) {
     const all = store.trips().filter(t => !t.canceled).sort((a, b) => b.start.localeCompare(a.start));
     if (!all.length) return `
         <div class="empty">
-            <div class="empty-icon" aria-hidden="true">💳</div>
             <p>Create a trip to start tracking expenses.</p>
             <a class="btn sm" href="#/dates">Plan a trip</a>
         </div>`;
@@ -72,7 +71,7 @@ function expensesTab(tripId) {
         <div class="form-group">
             <label for="tripSelect">Trip</label>
             <select id="tripSelect" class="input">
-                ${all.map(t => `<option value="${esc(t.id)}" ${t.id === trip.id ? 'selected' : ''}>${esc(t.emoji)} ${esc(t.city)} · ${prettyDate(t.start)}</option>`).join('')}
+                ${all.map(t => `<option value="${esc(t.id)}" ${t.id === trip.id ? 'selected' : ''}>${esc(t.city)} · ${prettyDate(t.start)}</option>`).join('')}
             </select>
         </div>
 
@@ -92,20 +91,19 @@ function expensesTab(tripId) {
             <div class="cat-bars">
                 ${byCat.map(x => `
                     <div class="cat-bar">
-                        <span class="cat-label">${CATS[x.k].emoji} ${CATS[x.k].label}</span>
-                        <span class="cat-track"><span style="width:${Math.round((x.total / spent) * 100)}%;background:${CATS[x.k].color}"></span></span>
+                        <span class="cat-label">${CATS[x.k].label}</span>
+                        <span class="cat-track"><span style="width:${Math.round((x.total / spent) * 100)}%"></span></span>
                         <span class="cat-amt">${money(x.total)}</span>
                     </div>`).join('')}
             </div>` : ''}
         </div>
 
-        <button class="btn" id="addExpenseBtn">＋ Add expense</button>
+        <button class="btn" id="addExpenseBtn">+ Add expense</button>
 
         <div class="section-head"><h3>Expenses</h3><span class="muted small">${items.length} item(s)</span></div>
         <ul class="ledger expenses">
             ${items.map(e => `
                 <li data-expense="${esc(e.id)}">
-                    <span class="earn-ic">${CATS[e.category] ? CATS[e.category].emoji : '📦'}</span>
                     <span class="ledger-text"><b>${esc(e.note || CATS[e.category].label)}</b><small>${CATS[e.category].label} · ${prettyDate(e.date)}</small></span>
                     <span class="ledger-amt">${money(e.amount)}</span>
                     <button class="stop-x" data-del-expense aria-label="Delete expense">×</button>
@@ -127,7 +125,7 @@ function openExpenseSheet(trip) {
                 <div class="form-group">
                     <label>Category</label>
                     <div class="tag-picker" role="radiogroup">
-                        ${Object.entries(CATS).map(([k, c], i) => `<button type="button" class="tag ${i === 0 ? 'on' : ''}" role="radio" aria-checked="${i === 0}" data-cat="${k}">${c.emoji} ${c.label}</button>`).join('')}
+                        ${Object.entries(CATS).map(([k, c], i) => `<button type="button" class="tag ${i === 0 ? 'on' : ''}" role="radio" aria-checked="${i === 0}" data-cat="${k}">${c.label}</button>`).join('')}
                     </div>
                 </div>
                 <div class="row two">
@@ -170,13 +168,13 @@ export function wallet(params) {
         html: `
             <section class="center">
                 <div class="topbar">
-                    <a class="topbar-btn back-btn" href="#/profile" aria-label="Back to profile">←</a>
+                    <a class="back-btn" href="#/profile">← Profile</a>
                     <div class="topbar-title">Wallet</div>
                     <span class="topbar-spacer"></span>
                 </div>
                 <div class="segmented" role="tablist">
-                    <button class="seg ${tab === 'tokens' ? 'active' : ''}" role="tab" aria-selected="${tab === 'tokens'}" data-tab="tokens">🪙 Tokens</button>
-                    <button class="seg ${tab === 'expenses' ? 'active' : ''}" role="tab" aria-selected="${tab === 'expenses'}" data-tab="expenses">💳 Expenses</button>
+                    <button class="seg ${tab === 'tokens' ? 'active' : ''}" role="tab" aria-selected="${tab === 'tokens'}" data-tab="tokens">Tokens</button>
+                    <button class="seg ${tab === 'expenses' ? 'active' : ''}" role="tab" aria-selected="${tab === 'expenses'}" data-tab="expenses">Expenses</button>
                 </div>
                 <div id="walletBody">${tab === 'tokens' ? tokensTab() : expensesTab(params.trip)}</div>
                 ${legal()}

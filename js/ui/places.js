@@ -5,7 +5,6 @@ import * as store from '../store.js';
 import { openSheet } from './sheet.js';
 import { openReviewSheet } from './review-sheet.js';
 import { toast } from './toast.js';
-import { stars } from './stars.js';
 
 export function placeCard(p, { compact = false } = {}) {
     const saved = store.isSaved(p.id);
@@ -13,17 +12,16 @@ export function placeCard(p, { compact = false } = {}) {
     const review = store.getReview('place', p.id);
     return `
         <article class="place-card ${compact ? 'compact' : ''}" data-place="${esc(p.id)}">
-            <div class="place-thumb" aria-hidden="true">${esc(p.emoji)}</div>
             <div class="place-main">
                 <div class="place-name">${esc(p.name)}</div>
-                <div class="place-meta">${cat.emoji} ${cat.label} · ${esc(p.area)}${compact ? '' : `, ${esc(p.city)}`}</div>
-                <div class="place-rating">${stars(p.rating, { size: 'sm' })}<span>${p.rating.toFixed(1)}</span>${review ? `<span class="mine">· You: ${review.rating}★</span>` : ''}</div>
+                <div class="place-meta">${cat.label} · ${esc(p.area)}${compact ? '' : `, ${esc(p.city)}`}</div>
+                <div class="place-rating"><span aria-label="Rated ${p.rating.toFixed(1)} out of 5">★ ${p.rating.toFixed(1)}</span>${review ? `<span class="mine">You: ${review.rating}★</span>` : ''}</div>
                 ${compact ? '' : `
                 <p class="place-blurb">${esc(p.blurb)}</p>
                 <div class="place-actions">
-                    <button class="chip-btn" data-act="add-trip">＋ Add to trip</button>
-                    <button class="chip-btn" data-act="review">${review ? '✏️ Edit review' : '✍️ Review'}</button>
-                    <button class="chip-btn" data-act="map">📍 Map</button>
+                    <button class="chip-btn" data-act="add-trip">+ Add to trip</button>
+                    <button class="chip-btn" data-act="review">${review ? 'Edit review' : 'Review'}</button>
+                    <button class="chip-btn" data-act="map">Map</button>
                 </div>`}
             </div>
             <button class="heart ${saved ? 'on' : ''}" data-act="heart" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save place'}">${saved ? '♥' : '♡'}</button>
@@ -70,9 +68,8 @@ export function openAddToTripSheet(place) {
                     const has = t.stops.includes(place.id);
                     return `
                         <button class="pick-row" data-trip="${esc(t.id)}" ${has ? 'disabled' : ''}>
-                            <span class="pick-emoji">${esc(t.emoji)}</span>
                             <span class="pick-text"><b>${esc(t.city)}</b><small>${prettyDate(t.start)} → ${prettyDate(t.end)}</small></span>
-                            <span class="pick-state">${has ? 'Added ✓' : '＋'}</span>
+                            <span class="pick-state">${has ? 'Added' : 'Add'}</span>
                         </button>`;
                 }).join('')}
             </div>

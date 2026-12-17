@@ -1,0 +1,10 @@
+<!-- JourneyMate app icon: source for the PNGs in this folder.
+     Set in Iowan Old Style (macOS/iOS); other systems fall back to Palatino or Georgia,
+     so re-render the PNGs on a Mac if you change this file. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#14202d"/>
+  <g id="mark">
+    <text x="256" y="338" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="250" letter-spacing="-6"><tspan fill="#f9f4ec">J</tspan><tspan fill="#f2bf96" font-style="italic">M</tspan></text>
+    <rect x="196" y="384" width="120" height="8" fill="#f2bf96"/>
+  </g>
+</svg>
